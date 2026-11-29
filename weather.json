@@ -1,10 +1,10 @@
 {
   "location": "Langley, BC",
   "timezone": "America/Vancouver",
-  "date": "2026-11-28",
-  "dateLabel": "Sat Nov 28, 2026",
-  "conditions": "Saturday: high ~10°C / low ~4°C, rain ~2%, wind ~8 km/h. Sun (~32%), Mon (~93%).",
-  "conditionsShort": "Cool and mostly dry",
+  "date": "2026-11-29",
+  "dateLabel": "Sun Nov 29, 2026",
+  "conditions": "Sunday: high ~10°C / low ~4°C, rain ~77%, wind ~9 km/h. Mon (~96%), Tue (~96%).",
+  "conditionsShort": "Cool and rainy",
   "temp": {
     "highC": 10,
     "lowC": 4,
@@ -12,24 +12,24 @@
     "lowF": 39,
     "displayC": "10° / 4°C",
     "displayF": "50° / 39°F",
-    "currentC": 6,
-    "currentF": 43
+    "currentC": 5,
+    "currentF": 41
   },
-  "rainChancePct": 2,
+  "rainChancePct": 77,
   "wind": {
     "summary": "light",
-    "maxKmh": 8,
-    "display": "Light, ~8 km/h"
+    "maxKmh": 9,
+    "display": "Light, ~9 km/h"
   },
   "sun": {
-    "sunrise": "08:39",
+    "sunrise": "08:41",
     "sunset": "17:16",
-    "sunriseLabel": "8:39 AM",
+    "sunriseLabel": "8:41 AM",
     "sunsetLabel": "5:16 PM",
     "timezoneNote": "PT"
   },
-  "asOf": "2026-11-28T05:00:00-07:00",
-  "asOfLabel": "Sat Nov 28, 2026 · ~5:00 AM PT",
+  "asOf": "2026-11-29T05:00:00-07:00",
+  "asOfLabel": "Sun Nov 29, 2026 · ~5:00 AM PT",
   "source": "Open-Meteo (Langley BC)",
-  "lastUpdated": "2026-11-28T05:00:00-07:00"
+  "lastUpdated": "2026-11-29T05:00:00-07:00"
 }
