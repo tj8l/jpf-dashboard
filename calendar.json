@@ -379,9 +379,9 @@
       "summary": "Appointment · Unit 160, 20144 86 Ave (no title given)",
       "location": "Unit 160, 20144 86 Ave, Langley",
       "start": "2026-12-04T13:30:00-07:00",
-      "end": "2026-12-04T14:30:00-07:00",
-      "whenLabel": "Fri Dec 4 · 1:30 PM PT",
-      "description": "Added by Jpf by voice on Dec 2. No title or end time specified; end set to 2:30 PM as a placeholder."
+      "end": "2026-12-04T14:00:00-07:00",
+      "whenLabel": "Fri Dec 4 · 1:30 PM–2:00 PM PT",
+      "description": "Added by Jpf by voice on Dec 2. No title specified; 30 minutes."
     },
     {
       "id": "fr0bmmkprsedkp091m9r9f2jt4",
