@@ -1,35 +1,35 @@
 {
   "location": "Langley, BC",
   "timezone": "America/Vancouver",
-  "date": "2026-12-02",
-  "dateLabel": "Wed Dec 2, 2026",
-  "conditions": "Wednesday: high ~8°C / low ~3°C, rain ~46%, wind ~8 km/h. Thu (~99%), Fri (~10%).",
-  "conditionsShort": "Cool, rain Thursday",
+  "date": "2026-12-03",
+  "dateLabel": "Thu Dec 3, 2026",
+  "conditions": "Thursday: high ~8°C / low ~5°C, rain ~68%, wind ~11 km/h. Fri (~22%), Sat (~5%).",
+  "conditionsShort": "Cool, rain today",
   "temp": {
     "highC": 8,
-    "lowC": 3,
+    "lowC": 5,
     "highF": 46,
-    "lowF": 37,
-    "displayC": "8° / 3°C",
-    "displayF": "46° / 37°F",
-    "currentC": 4,
-    "currentF": 39
+    "lowF": 41,
+    "displayC": "8° / 5°C",
+    "displayF": "46° / 41°F",
+    "currentC": 6,
+    "currentF": 43
   },
-  "rainChancePct": 46,
+  "rainChancePct": 68,
   "wind": {
     "summary": "light",
-    "maxKmh": 8,
-    "display": "Light, ~8 km/h"
+    "maxKmh": 11,
+    "display": "Light, ~11 km/h"
   },
   "sun": {
-    "sunrise": "08:44",
+    "sunrise": "08:46",
     "sunset": "17:14",
-    "sunriseLabel": "8:44 AM",
+    "sunriseLabel": "8:46 AM",
     "sunsetLabel": "5:14 PM",
     "timezoneNote": "PT"
   },
-  "asOf": "2026-12-02T05:00:00-07:00",
-  "asOfLabel": "Wed Dec 2, 2026 · ~5:00 AM PT",
+  "asOf": "2026-12-03T05:00:00-07:00",
+  "asOfLabel": "Thu Dec 3, 2026 · ~5:00 AM PT",
   "source": "Open-Meteo (Langley BC)",
-  "lastUpdated": "2026-12-02T05:00:00-07:00"
+  "lastUpdated": "2026-12-03T05:00:00-07:00"
 }
