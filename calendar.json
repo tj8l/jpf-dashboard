@@ -1,21 +1,21 @@
 {
   "timezone": "America/Vancouver",
-  "fetchedAt": "2026-12-03T05:00:00-07:00",
+  "fetchedAt": "2026-12-04T05:00:00-07:00",
   "source": "Google Calendar (primary) + TeamSnap LANGLEY MHA U17 A1 + LANGLEY MHA U15 C4",
   "range": {
-    "start": "2026-12-03",
-    "end": "2026-12-09",
-    "label": "Dec 3–9 (next 7 days)"
+    "start": "2026-12-04",
+    "end": "2026-12-10",
+    "label": "Dec 4–10 (next 7 days)"
   },
   "notes": [
-    "Today Thu Dec 3: Stick & Puck · LEC Arena 3 (Burgundy) · ages 13-18 4:00 PM @ LEC Arena 3 (Burgundy); Work · MMA A 4:00 PM; U17 Practice · SPX 2 9:15 PM @ SPX 2 (Langley).",
-    "Fri Dec 4: Appointment · Unit 160, 20144 86 Ave (no title given) 1:30 PM @ Unit 160, 20144 86 Ave, Langley; Work · MMA A 4:00 PM; Stick & Puck · Aldergrove CC · ages 7+ 4:30 PM @ Aldergrove Community Centre; U15 C4 Game · at LANGLEY C3 - Havoc 7:00 PM @ LEC 2 (Langley Events Centre); U17 Dryland · Aim Athletic 8:30 PM @ Aim Athletic (Langley).",
+    "Today Fri Dec 4: Appointment · Unit 160, 20144 86 Ave (no title given) 1:30 PM @ Unit 160, 20144 86 Ave, Langley; Work · MMA A 4:00 PM; Stick & Puck · Aldergrove CC · ages 7+ 4:30 PM @ Aldergrove Community Centre; U15 C4 Game · at LANGLEY C3 - Havoc 7:00 PM @ LEC 2 (Langley Events Centre); U17 Dryland · Aim Athletic 8:30 PM @ Aim Athletic (Langley).",
     "Sat Dec 5: U15 C4 Practice · LEC 2 3:30 PM @ LEC 2 (Langley Events Centre); Work · MMA A 4:00 PM; U17 League · vs North Vancouver 4:45 PM @ Harry Jerome Recreation Centre.",
     "Sun Dec 6: Work · MMA A 4:00 PM; U17 Practice · LEC 1 6:15 PM @ LEC 1 (Langley Events Centre).",
     "Mon Dec 7: Work · MMA A 4:00 PM; U15 C4 League · vs north delta c2 9:00 PM @ North Delta; U17 Practice · SPX 2 9:30 PM @ SPX 2 (Langley).",
     "Tue Dec 8: Stick & Puck · LEC Arena 3 (Burgundy) · ages 6-18 4:00 PM @ LEC Arena 3 (Burgundy); Work · MMA A 4:00 PM.",
     "Wed Dec 9: U15 C4 Practice · LEC 3 5:00 PM @ LEC 3 (Langley Events Centre); Stick & Puck · Aldergrove CC · ages 7+ 5:45 PM @ Aldergrove Community Centre; U17 Development · LEC 2 7:00 PM @ LEC 2 (Langley Events Centre).",
-    "Beyond 7-day day-list window: Thu Dec 10 (Stick & Puck, U15 C4 Practice, U17 Practice); Fri Dec 11 (Stick & Puck, U17 Dryland); Sat Dec 12 (U15 C4 Practice, U17 Game); Sun Dec 13 (U17 Game, U15 C4 League); Mon Dec 14 (U17 Practice) — still in calendar.json events.",
+    "Thu Dec 10: Stick & Puck · LEC Arena 3 (Burgundy) · ages 13-18 4:00 PM @ LEC Arena 3 (Burgundy); U15 C4 Practice · Nesbitt Household 6:00 PM @ Nesbitt Household; U17 Practice · SPX 2 9:15 PM @ SPX 2 (Langley).",
+    "Beyond 7-day day-list window: Fri Dec 11 (Stick & Puck, U17 Game); Sat Dec 12 (U15 C4 Practice, U17 Game); Sun Dec 13 (U17 Game, U15 C4 League); Mon Dec 14 (U17 Practice); Tue Dec 15 (U15 C4 Practice, Stick & Puck) — still in calendar.json events.",
     "TeamSnap LANGLEY MHA U17 A1 + U15 C4 is source of truth for both teams' ice; Amanda/Google U17 and Google U15 C/C4 ice replaced. MMA, personal, and PCAHA meetings preserved. PCAHA dates from 2026–2027 Bulletin #5. Stick & puck (Barrett), the Fri Dec 4 appointment at Unit 160, 20144 86 Ave, and MMA A preserved from the board (Google Calendar still could not be refreshed this morning). MMA A wall times kept at 4:00 PM–12:00 AM PT (spreadsheet / existing board)."
   ],
   "events": [
@@ -359,14 +359,6 @@
       "description": "Work · MMA A shift (16:00–00:00). From 2026 crew rotation spreadsheet."
     },
     {
-      "id": "ts-u17-10808348-374188729",
-      "summary": "U17 Practice · SPX 2",
-      "location": "SPX 2 (Langley)",
-      "start": "2026-12-03T21:15:00-07:00",
-      "end": "2026-12-03T22:45:00-07:00",
-      "whenLabel": "Thu Dec 3 · 9:15 PM–10:45 PM PT"
-    },
-    {
       "id": "personal-appt-20144-86-ave-20261204",
       "summary": "Appointment · Unit 160, 20144 86 Ave (no title given)",
       "location": "Unit 160, 20144 86 Ave, Langley",
@@ -554,12 +546,12 @@
       "description": "Drop-in stick and puck with Barrett (13). CSA helmet recommended. Online booking opens 23 hours before; drop-in allowed as space permits. Recurring Fridays."
     },
     {
-      "id": "ts-u17-10808348-374188840",
-      "summary": "U17 Dryland · Aim Athletic",
-      "location": "Aim Athletic (Langley)",
-      "start": "2026-12-11T20:30:00-07:00",
-      "end": "2026-12-11T21:30:00-07:00",
-      "whenLabel": "Fri Dec 11 · 8:30 PM–9:30 PM PT"
+      "id": "ts-u17-10808348-377161736",
+      "summary": "U17 Game · vs North Vancouver",
+      "location": "Karen Magnussen Community Centre",
+      "start": "2026-12-11T18:45:00-07:00",
+      "end": "2026-12-11T20:15:00-07:00",
+      "whenLabel": "Fri Dec 11 · 6:45 PM–8:15 PM PT"
     },
     {
       "id": "ts-u15-10816643-376684256",
