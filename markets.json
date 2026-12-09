@@ -1,49 +1,49 @@
 {
-  "asOf": "2026-12-08T05:00:00-07:00",
-  "note": "Tue morning PT — US equities not yet open; gold live (gold-api); WTI overnight futures (Yahoo); SPX/US10Y Monday close (Yahoo); BTC Coinbase",
+  "asOf": "2026-12-09T05:00:00-07:00",
+  "note": "Wed morning PT — US equities not yet open; gold live (gold-api); WTI overnight futures (Yahoo); SPX/US10Y latest close (Yahoo); BTC Coinbase",
   "spots": [
     {
       "id": "gold",
       "name": "Spot gold",
       "symbol": "XAU",
-      "value": 3783.84,
+      "value": 3776.68,
       "unit": "USD/oz",
-      "change": "+0.36% vs prior snap",
+      "change": "-0.19% vs prior snap",
       "source": "gold-api.com",
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-09",
       "status": "live"
     },
     {
       "id": "oil",
       "name": "Spot oil (WTI)",
       "symbol": "CL",
-      "value": 82.52,
+      "value": 82.12,
       "unit": "USD/bbl",
-      "change": "+1.14% vs prior close",
+      "change": "-0.21% vs prior close",
       "source": "Yahoo CL=F",
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-09",
       "status": "live"
     },
     {
       "id": "btc",
       "name": "Spot BTC",
       "symbol": "BTC",
-      "value": 47811,
+      "value": 48582,
       "unit": "USD",
-      "change": "+1.15% vs prior snap",
+      "change": "+1.61% vs prior snap",
       "source": "Coinbase",
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-09",
       "status": "live"
     },
     {
       "id": "spx",
       "name": "S&P 500",
       "symbol": "SPX",
-      "value": 7222.54,
+      "value": 7257.08,
       "unit": "index",
-      "change": "-1.02% vs prior close",
+      "change": "+0.48% vs prior close",
       "source": "Yahoo ^GSPC",
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-09",
       "status": "live"
     },
     {
@@ -52,9 +52,9 @@
       "symbol": "US10Y",
       "value": 5.004,
       "unit": "%",
-      "change": "-0.02 pts vs prior close",
+      "change": "-0.00 pts vs prior close",
       "source": "Yahoo ^TNX",
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-09",
       "status": "live"
     }
   ]

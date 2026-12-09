@@ -1,21 +1,21 @@
 {
   "timezone": "America/Vancouver",
-  "fetchedAt": "2026-12-08T05:00:00-07:00",
+  "fetchedAt": "2026-12-09T05:00:00-07:00",
   "source": "Google Calendar (primary) + TeamSnap LANGLEY MHA U17 A1 + LANGLEY MHA U15 C4",
   "range": {
-    "start": "2026-12-08",
-    "end": "2026-12-14",
-    "label": "Dec 8–14 (next 7 days)"
+    "start": "2026-12-09",
+    "end": "2026-12-15",
+    "label": "Dec 9–15 (next 7 days)"
   },
   "notes": [
-    "Today Tue Dec 8: Stick & Puck · LEC Arena 3 (Burgundy) · ages 6-18 4:00 PM @ LEC Arena 3 (Burgundy); Work · MMA A 4:00 PM.",
-    "Wed Dec 9: U15 C4 Practice · LEC 3 5:00 PM @ LEC 3 (Langley Events Centre); Stick & Puck · Aldergrove CC · ages 7+ 5:45 PM @ Aldergrove Community Centre; U17 Development · LEC 2 7:00 PM @ LEC 2 (Langley Events Centre).",
+    "Today Wed Dec 9: U15 C4 Practice · LEC 3 5:00 PM @ LEC 3 (Langley Events Centre); Stick & Puck · Aldergrove CC · ages 7+ 5:45 PM @ Aldergrove Community Centre; U17 Development · LEC 2 7:00 PM @ LEC 2 (Langley Events Centre).",
     "Thu Dec 10: Stick & Puck · LEC Arena 3 (Burgundy) · ages 13-18 4:00 PM @ LEC Arena 3 (Burgundy); U15 C4 Practice · Nesbitt Household 6:00 PM @ Nesbitt Household; U17 Practice · SPX 2 9:15 PM @ SPX 2 (Langley).",
     "Fri Dec 11: Stick & Puck · Aldergrove CC · ages 7+ 4:30 PM @ Aldergrove Community Centre; U17 Game · vs North Vancouver 6:45 PM @ Karen Magnussen Community Centre.",
     "Sat Dec 12: U15 C4 Practice · LEC 2 3:30 PM @ LEC 2 (Langley Events Centre); U17 Game · vs Abbotsford 9:15 PM @ Abbotsford Rec Centre.",
     "Sun Dec 13: U17 Game · vs Vancouver TBirds 6:15 PM @ LEC 1 (Langley Events Centre); U15 C4 League · vs south delta C2 7:00 PM @ LEC 2 (Langley Events Centre).",
     "Mon Dec 14: U17 Practice · SPX 2 9:30 PM @ SPX 2 (Langley).",
-    "Beyond 7-day day-list window: Tue Dec 15 (U15 C4 Practice, Stick & Puck); Wed Dec 16 (Stick & Puck, U17 Development); Thu Dec 17 (Stick & Puck, U17 Game); Fri Dec 18 (Stick & Puck, U15 C4 Game, U17 Game); Sat Dec 19 (U15 C4 Development) — still in calendar.json events.",
+    "Tue Dec 15: U15 C4 Practice · SPX 2 6:00 AM @ SPX 2 (Langley); Stick & Puck · LEC Arena 3 (Burgundy) · ages 6-18 4:00 PM @ LEC Arena 3 (Burgundy).",
+    "Beyond 7-day day-list window: Wed Dec 16 (Stick & Puck, U17 Development); Thu Dec 17 (Stick & Puck, U17 Game); Fri Dec 18 (Stick & Puck, U15 C4 Game, U17 Game); Sat Dec 19 (U15 C4 Development); Sun Dec 20 (U15 C4 League, U17 Game) — still in calendar.json events.",
     "TeamSnap LANGLEY MHA U17 A1 + U15 C4 is source of truth for both teams' ice; Amanda/Google U17 and Google U15 C/C4 ice replaced. MMA, personal, and PCAHA meetings preserved. PCAHA dates from 2026–2027 Bulletin #5. Google Calendar primary refreshed this morning; personal events unchanged after UTC-7 wall-clock correction. Stale Google C4/U15 ice left off the board. MMA A wall times kept at 4:00 PM–12:00 AM PT (spreadsheet / existing board)."
   ],
   "events": [
