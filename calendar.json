@@ -1,21 +1,21 @@
 {
   "timezone": "America/Vancouver",
-  "fetchedAt": "2026-12-09T05:00:00-07:00",
+  "fetchedAt": "2026-12-11T05:00:00-07:00",
   "source": "Google Calendar (primary) + TeamSnap LANGLEY MHA U17 A1 + LANGLEY MHA U15 C4",
   "range": {
-    "start": "2026-12-09",
-    "end": "2026-12-15",
-    "label": "Dec 9–15 (next 7 days)"
+    "start": "2026-12-11",
+    "end": "2026-12-17",
+    "label": "Dec 11–17 (next 7 days)"
   },
   "notes": [
-    "Today Wed Dec 9: U15 C4 Practice · LEC 3 5:00 PM @ LEC 3 (Langley Events Centre); Stick & Puck · Aldergrove CC · ages 7+ 5:45 PM @ Aldergrove Community Centre; U17 Development · LEC 2 7:00 PM @ LEC 2 (Langley Events Centre).",
-    "Thu Dec 10: Stick & Puck · LEC Arena 3 (Burgundy) · ages 13-18 4:00 PM @ LEC Arena 3 (Burgundy); U15 C4 Practice · Nesbitt Household 6:00 PM @ Nesbitt Household; U17 Practice · SPX 2 9:15 PM @ SPX 2 (Langley).",
-    "Fri Dec 11: Stick & Puck · Aldergrove CC · ages 7+ 4:30 PM @ Aldergrove Community Centre; U17 Game · vs North Vancouver 6:45 PM @ Karen Magnussen Community Centre.",
+    "Today Fri Dec 11: Stick & Puck · Aldergrove CC · ages 7+ 4:30 PM @ Aldergrove Community Centre; U17 Game · vs North Vancouver 6:45 PM @ Karen Magnussen Community Centre.",
     "Sat Dec 12: U15 C4 Practice · LEC 2 3:30 PM @ LEC 2 (Langley Events Centre); U17 Game · vs Abbotsford 9:15 PM @ Abbotsford Rec Centre.",
     "Sun Dec 13: U17 Game · vs Vancouver TBirds 6:15 PM @ LEC 1 (Langley Events Centre); U15 C4 League · vs south delta C2 7:00 PM @ LEC 2 (Langley Events Centre).",
     "Mon Dec 14: U17 Practice · SPX 2 9:30 PM @ SPX 2 (Langley).",
     "Tue Dec 15: U15 C4 Practice · SPX 2 6:00 AM @ SPX 2 (Langley); Stick & Puck · LEC Arena 3 (Burgundy) · ages 6-18 4:00 PM @ LEC Arena 3 (Burgundy).",
-    "Beyond 7-day day-list window: Wed Dec 16 (Stick & Puck, U17 Development); Thu Dec 17 (Stick & Puck, U17 Game); Fri Dec 18 (Stick & Puck, U15 C4 Game, U17 Game); Sat Dec 19 (U15 C4 Development); Sun Dec 20 (U15 C4 League, U17 Game) — still in calendar.json events.",
+    "Wed Dec 16: Stick & Puck · Aldergrove CC · ages 7+ 5:45 PM @ Aldergrove Community Centre; U17 Development · LEC 2 7:00 PM @ LEC 2 (Langley Events Centre).",
+    "Thu Dec 17: Stick & Puck · LEC Arena 3 (Burgundy) · ages 13-18 4:00 PM @ LEC Arena 3 (Burgundy); U17 Game · vs Abbotsford 9:15 PM @ SPX 2 (Langley).",
+    "Beyond 7-day day-list window: Fri Dec 18 (Stick & Puck, U15 C4 Game, U17 Game); Sat Dec 19 (U15 C4 Development); Sun Dec 20 (U15 C4 League, U15 C4 Game, U17 Game); Tue Dec 22 (Stick & Puck) — still in calendar.json events.",
     "TeamSnap LANGLEY MHA U17 A1 + U15 C4 is source of truth for both teams' ice; Amanda/Google U17 and Google U15 C/C4 ice replaced. MMA, personal, and PCAHA meetings preserved. PCAHA dates from 2026–2027 Bulletin #5. Google Calendar primary refreshed this morning; personal events unchanged after UTC-7 wall-clock correction. Stale Google C4/U15 ice left off the board. MMA A wall times kept at 4:00 PM–12:00 AM PT (spreadsheet / existing board)."
   ],
   "events": [
@@ -431,14 +431,6 @@
       "description": "Work · MMA A shift (16:00–00:00). From 2026 crew rotation spreadsheet."
     },
     {
-      "id": "ts-u15-10816643-376451498",
-      "summary": "U15 C4 Practice · LEC 3",
-      "location": "LEC 3 (Langley Events Centre)",
-      "start": "2026-12-09T17:00:00-07:00",
-      "end": "2026-12-09T18:00:00-07:00",
-      "whenLabel": "Wed Dec 9 · 5:00 PM–6:00 PM PT"
-    },
-    {
       "id": "q0qg7q5uc8nv09ue25p2la17qo_20261210T004500Z",
       "summary": "Stick & Puck · Aldergrove CC · ages 7+",
       "location": "Aldergrove Community Centre",
@@ -448,14 +440,6 @@
       "description": "Drop-in stick and puck with Barrett (13). CSA helmet recommended. Online booking opens 23 hours before; drop-in allowed as space permits. Recurring Wednesdays."
     },
     {
-      "id": "ts-u17-10808348-374863316",
-      "summary": "U17 Development · LEC 2",
-      "location": "LEC 2 (Langley Events Centre)",
-      "start": "2026-12-09T19:00:00-07:00",
-      "end": "2026-12-09T20:00:00-07:00",
-      "whenLabel": "Wed Dec 9 · 7:00 PM–8:00 PM PT"
-    },
-    {
       "id": "0d4j5gl30ukavpnl4l3h3ojpi8_20261210T230000Z",
       "summary": "Stick & Puck · LEC Arena 3 (Burgundy) · ages 13-18",
       "location": "LEC Arena 3 (Burgundy)",
@@ -463,22 +447,6 @@
       "end": "2026-12-10T17:45:00-07:00",
       "whenLabel": "Thu Dec 10 · 4:00 PM–5:45 PM PT",
       "description": "Drop-in stick and puck with Barrett (13). Caged helmet + full gear required. $5 youth. Pre-register recommended. Recurring Thursdays."
-    },
-    {
-      "id": "ts-u15-10816643-377057710",
-      "summary": "U15 C4 Practice · Nesbitt Household",
-      "location": "Nesbitt Household",
-      "start": "2026-12-10T18:00:00-07:00",
-      "end": "2026-12-10T22:00:00-07:00",
-      "whenLabel": "Thu Dec 10 · 6:00 PM–10:00 PM PT"
-    },
-    {
-      "id": "ts-u17-10808348-374188730",
-      "summary": "U17 Practice · SPX 2",
-      "location": "SPX 2 (Langley)",
-      "start": "2026-12-10T21:15:00-07:00",
-      "end": "2026-12-10T22:45:00-07:00",
-      "whenLabel": "Thu Dec 10 · 9:15 PM–10:45 PM PT"
     },
     {
       "id": "l0pd1q94jtf8orimtk8v9nrp2s_20261211T233000Z",
@@ -630,6 +598,14 @@
       "whenLabel": "Sun Dec 20 · 1:45 PM–3:00 PM PT"
     },
     {
+      "id": "ts-u15-10816643-377339750",
+      "summary": "U15 C4 Game · at Aldergrove U15C1",
+      "location": "Aldergrove Community Centre - Rink 1",
+      "start": "2026-12-20T17:45:00-07:00",
+      "end": "2026-12-20T19:15:00-07:00",
+      "whenLabel": "Sun Dec 20 · 5:45 PM–7:15 PM PT"
+    },
+    {
       "id": "ts-u17-10808348-377025698",
       "summary": "U17 Game · vs South Delta",
       "location": "LEC 1 (Langley Events Centre)",
@@ -674,28 +650,36 @@
       "description": "Drop-in stick and puck with Barrett (13). CSA helmet recommended. Online booking opens 23 hours before; drop-in allowed as space permits. Recurring Fridays."
     },
     {
-      "id": "ts-u17-10808348-374256316",
-      "summary": "U17 HOLD · TBD",
-      "location": "TBD",
-      "start": "2026-12-27T00:00:00-07:00",
-      "end": "2026-12-28T00:00:00-07:00",
-      "whenLabel": "Sun Dec 27 · 12:00 AM–12:00 AM PT"
+      "id": "ts-u17-10808348-377349296",
+      "summary": "U17 Game · vs Chilliwack U18 A2",
+      "location": "Sardis Sports Complex - Rink 3",
+      "start": "2026-12-27T17:00:00-07:00",
+      "end": "2026-12-27T19:00:00-07:00",
+      "whenLabel": "Sun Dec 27 · 5:00 PM–7:00 PM PT"
     },
     {
-      "id": "ts-u17-10808348-374256317",
-      "summary": "U17 HOLD · TBD",
-      "location": "TBD",
-      "start": "2026-12-28T00:00:00-07:00",
-      "end": "2026-12-29T00:00:00-07:00",
-      "whenLabel": "Mon Dec 28 · 12:00 AM–12:00 AM PT"
+      "id": "ts-u17-10808348-377349352",
+      "summary": "U17 Game · vs Victoria Admirals",
+      "location": "Sardis Sports Complex - Rink 1",
+      "start": "2026-12-28T11:15:00-07:00",
+      "end": "2026-12-28T13:15:00-07:00",
+      "whenLabel": "Mon Dec 28 · 11:15 AM–1:15 PM PT"
     },
     {
-      "id": "ts-u17-10808348-374256318",
-      "summary": "U17 HOLD · TBD",
-      "location": "TBD",
-      "start": "2026-12-29T00:00:00-07:00",
-      "end": "2026-12-30T00:00:00-07:00",
-      "whenLabel": "Tue Dec 29 · 12:00 AM–12:00 AM PT"
+      "id": "ts-u17-10808348-377349480",
+      "summary": "U17 Game · vs Cloverdale U18 A2",
+      "location": "Cloverdale Sport & Ice Complex",
+      "start": "2026-12-28T20:30:00-07:00",
+      "end": "2026-12-28T22:30:00-07:00",
+      "whenLabel": "Mon Dec 28 · 8:30 PM–10:30 PM PT"
+    },
+    {
+      "id": "ts-u17-10808348-377349605",
+      "summary": "U17 HOLD · Semiahmoo",
+      "location": "Semiahmoo (South Surrey)",
+      "start": "2026-12-29T15:00:00-07:00",
+      "end": "2026-12-29T18:00:00-07:00",
+      "whenLabel": "Tue Dec 29 · 3:00 PM–6:00 PM PT"
     },
     {
       "id": "emfaia1o6qecum286qf5pff4s0_20261229T230000Z",
@@ -707,12 +691,12 @@
       "description": "Drop-in stick and puck with Barrett (13). Caged helmet + full gear required for youth. $5 youth. Pre-register recommended. Recurring Tuesdays."
     },
     {
-      "id": "ts-u17-10808348-374256319",
-      "summary": "U17 HOLD · TBD",
-      "location": "TBD",
-      "start": "2026-12-30T00:00:00-07:00",
-      "end": "2026-12-31T00:00:00-07:00",
-      "whenLabel": "Wed Dec 30 · 12:00 AM–12:00 AM PT"
+      "id": "ts-u17-10808348-377349694",
+      "summary": "U17 HOLD · Sardis Sports Complex - Rink TBD",
+      "location": "Sardis Sports Complex - Rink TBD",
+      "start": "2026-12-30T10:15:00-07:00",
+      "end": "2026-12-30T14:00:00-07:00",
+      "whenLabel": "Wed Dec 30 · 10:15 AM–2:00 PM PT"
     },
     {
       "id": "q0qg7q5uc8nv09ue25p2la17qo_20261231T004500Z",
