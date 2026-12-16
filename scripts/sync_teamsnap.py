@@ -155,7 +155,12 @@ def rink_short(desc: str, loc: str, summary: str) -> tuple[str, str]:
     """Return (title_rink_token, location_display)."""
     m = re.search(r"Location:\s*([^\n]+)", desc or "")
     rink_line = (m.group(1).strip() if m else "") or ""
-    low = (rink_line + " " + loc + " " + summary).lower()
+    # Prefer the TeamSnap "Location:" line. Opponent names in the summary
+    # (e.g. "vs Cloverdale", "HOLD for Semi Finals") must not pick the venue.
+    if rink_line:
+        low = rink_line.lower()
+    else:
+        low = (loc + " " + summary).lower()
 
     if "aim athletic" in low:
         return "Aim Athletic", "Aim Athletic (Langley)"

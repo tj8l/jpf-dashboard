@@ -12,7 +12,7 @@
     "Thu Dec 17: Stick & Puck · LEC Arena 3 (Burgundy) · ages 13-18 4:00 PM @ LEC Arena 3 (Burgundy); U17 Game · vs Abbotsford 9:15 PM @ SPX 2 (Langley).",
     "Fri Dec 18: Stick & Puck · Aldergrove CC · ages 7+ 4:30 PM @ Aldergrove Community Centre; U15 C4 Game · at C2 7:00 PM @ LEC 2 (Langley Events Centre); U17 Game · vs Cloverdale 8:45 PM @ Cloverdale Sport & Ice Complex.",
     "Sat Dec 19: U15 C4 Development · with w/U15C1 10:45 AM @ LEC 3 (Langley Events Centre).",
-    "Sun Dec 20: U15 C4 League · vs Semiahmoo C6 1:45 PM @ Semiahmoo (South Surrey); U17 Game · vs South Delta 6:15 PM @ LEC 1 (Langley Events Centre).",
+    "Sun Dec 20: U15 C4 League · vs Semiahmoo C6 1:45 PM @ South Surrey Arena; U17 Game · vs South Delta 6:15 PM @ LEC 1 (Langley Events Centre).",
     "Tue Dec 22: Stick & Puck · LEC Arena 3 (Burgundy) · ages 6-18 4:00 PM @ LEC Arena 3 (Burgundy).",
     "Beyond 7-day day-list window: Wed Dec 23 (Stick & Puck); Thu Dec 24 (Stick & Puck); Fri Dec 25 (Stick & Puck); Sun Dec 27 (U17 Game) — still in calendar.json events.",
     "TeamSnap LANGLEY MHA U17 A1 + U15 C4 is source of truth for both teams' ice; Amanda/Google U17 and Google U15 C/C4 ice replaced. MMA, personal, and PCAHA meetings preserved. PCAHA dates from 2026–2027 Bulletin #5. Google Calendar primary refreshed this morning; personal events unchanged after UTC-7 wall-clock correction. Stale Google C4/U15 ice left off the board. MMA A wall times kept at 4:00 PM–12:00 AM PT (spreadsheet / existing board)."
@@ -535,7 +535,7 @@
     {
       "id": "ts-u15-10816643-376451397",
       "summary": "U15 C4 League · vs Semiahmoo C6",
-      "location": "Semiahmoo (South Surrey)",
+      "location": "South Surrey Arena",
       "start": "2026-12-20T13:45:00-07:00",
       "end": "2026-12-20T15:00:00-07:00",
       "whenLabel": "Sun Dec 20 · 1:45 PM–3:00 PM PT"
@@ -603,15 +603,15 @@
     {
       "id": "ts-u17-10808348-377349480",
       "summary": "U17 Game · vs Cloverdale U18 A2",
-      "location": "Cloverdale Sport & Ice Complex",
+      "location": "Sardis Sports Complex - Rink 2",
       "start": "2026-12-29T08:30:00-07:00",
       "end": "2026-12-29T10:30:00-07:00",
       "whenLabel": "Tue Dec 29 · 8:30 AM–10:30 AM PT"
     },
     {
       "id": "ts-u17-10808348-377349605",
-      "summary": "U17 HOLD · Semiahmoo",
-      "location": "Semiahmoo (South Surrey)",
+      "summary": "U17 HOLD · Sardis Sports Complex - Rink TBD",
+      "location": "Sardis Sports Complex - Rink TBD",
       "start": "2026-12-29T15:00:00-07:00",
       "end": "2026-12-29T18:00:00-07:00",
       "whenLabel": "Tue Dec 29 · 3:00 PM–6:00 PM PT"
@@ -947,7 +947,7 @@
     {
       "id": "ts-u17-10808348-377043563",
       "summary": "U17 Game · vs South Delta",
-      "location": "South Delta",
+      "location": "Ladner Leisure Centre",
       "start": "2027-01-25T21:00:00-07:00",
       "end": "2027-01-25T22:30:00-07:00",
       "whenLabel": "Mon Jan 25 · 9:00 PM–10:30 PM PT"
@@ -988,8 +988,8 @@
     },
     {
       "id": "ts-u17-10808348-377044034",
-      "summary": "U17 HOLD · Ridge Meadows",
-      "location": "Ridge Meadows",
+      "summary": "U17 HOLD · Planet Ice Maple Ridge",
+      "location": "Planet Ice Maple Ridge",
       "start": "2027-01-28T00:00:00-07:00",
       "end": "2027-01-29T00:00:00-07:00",
       "whenLabel": "Thu Jan 28 · 12:00 AM–12:00 AM PT"
@@ -1013,8 +1013,8 @@
     },
     {
       "id": "ts-u17-10808348-377044035",
-      "summary": "U17 HOLD · Ridge Meadows",
-      "location": "Ridge Meadows",
+      "summary": "U17 HOLD · Planet Ice Maple Ridge",
+      "location": "Planet Ice Maple Ridge",
       "start": "2027-01-29T00:00:00-07:00",
       "end": "2027-01-30T00:00:00-07:00",
       "whenLabel": "Fri Jan 29 · 12:00 AM–12:00 AM PT"
@@ -1038,24 +1038,24 @@
     },
     {
       "id": "ts-u17-10808348-377044036",
-      "summary": "U17 HOLD · Ridge Meadows",
-      "location": "Ridge Meadows",
+      "summary": "U17 HOLD · Planet Ice Maple Ridge",
+      "location": "Planet Ice Maple Ridge",
       "start": "2027-01-30T00:00:00-07:00",
       "end": "2027-01-31T00:00:00-07:00",
       "whenLabel": "Sat Jan 30 · 12:00 AM–12:00 AM PT"
     },
     {
       "id": "ts-u17-10808348-377044037",
-      "summary": "U17 HOLD · Ridge Meadows",
-      "location": "Ridge Meadows",
+      "summary": "U17 HOLD · Planet Ice Maple Ridge",
+      "location": "Planet Ice Maple Ridge",
       "start": "2027-01-31T00:00:00-07:00",
       "end": "2027-02-01T00:00:00-07:00",
       "whenLabel": "Sun Jan 31 · 12:00 AM–12:00 AM PT"
     },
     {
       "id": "ts-u17-10808348-377044038",
-      "summary": "U17 HOLD · Ridge Meadows",
-      "location": "Ridge Meadows",
+      "summary": "U17 HOLD · Planet Ice Maple Ridge",
+      "location": "Planet Ice Maple Ridge",
       "start": "2027-02-01T00:00:00-07:00",
       "end": "2027-02-02T00:00:00-07:00",
       "whenLabel": "Mon Feb 1 · 12:00 AM–12:00 AM PT"
