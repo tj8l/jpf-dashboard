@@ -1,8 +1,8 @@
 {
   "meta": {
     "timezone": "America/Vancouver",
-    "lastUpdated": "2026-12-15T05:00:00-07:00",
-    "lastUpdatedLabel": "Tue Dec 15, 2026 · ~5:00 AM PT",
+    "lastUpdated": "2026-12-16T05:00:00-07:00",
+    "lastUpdatedLabel": "Wed Dec 16, 2026 · ~5:00 AM PT",
     "updatedBy": "assistant-scheduled-refresh",
     "notes": "User-editable source of truth for tasks (the To-do list), habits, watchlist, and notes. In the browser, tasks/habits also edit via localStorage key jpf-dashboard-v1 (stable ids merge over these defaults so an assistant HTML refresh does not wipe local edits). Prices and news are snapshots the assistant refreshes. Calendar events live in calendar.json. Weather for Langley lives in weather.json and under weather in this file. Browser AssetDetail modal: every primary market spot (XAU, WTI, BTC, SPX, US10Y) and crypto watchlist row opens live price + chart. Crypto uses Coinbase first (+ CoinGecko fallback); gold uses gold-api.com (CORS); WTI/SPX/US10Y use CNBC quote API (CORS-friendly) with Yahoo/allorigins fallback. Does not write localStorage for prices."
   },
@@ -16,39 +16,39 @@
       "id": "xau",
       "label": "Spot gold",
       "ticker": "XAU",
-      "value": 3697.7,
-      "display": "$3,698",
+      "value": 3661.2,
+      "display": "$3,661",
       "unit": "USD/oz",
-      "change": 9.3,
-      "changePct": 0.25,
-      "changeDisplay": "0.25% vs prior snap",
-      "asOf": "2026-12-15T05:00:00-07:00",
+      "change": -36.5,
+      "changePct": -0.99,
+      "changeDisplay": "-0.99% vs prior snap",
+      "asOf": "2026-12-16T05:00:00-07:00",
       "source": "gold-api.com"
     },
     {
       "id": "wti",
       "label": "Spot oil (WTI)",
       "ticker": "CL",
-      "value": 76.99,
-      "display": "$76.99",
+      "value": 76.9,
+      "display": "$76.90",
       "unit": "USD/bbl",
-      "change": -0.53,
-      "changePct": -0.68,
-      "changeDisplay": "-0.68% vs prior close",
-      "asOf": "2026-12-15T05:00:00-07:00",
+      "change": 0.82,
+      "changePct": 1.08,
+      "changeDisplay": "1.08% vs prior close",
+      "asOf": "2026-12-16T05:00:00-07:00",
       "source": "Yahoo CL=F"
     },
     {
       "id": "btc",
       "label": "Spot BTC",
       "ticker": "BTC",
-      "value": 45364,
-      "display": "$45,364",
+      "value": 43893,
+      "display": "$43,893",
       "unit": "USD",
-      "change": -1491,
-      "changePct": -3.18,
-      "changeDisplay": "-3.18% vs prior snap",
-      "asOf": "2026-12-15T05:00:00-07:00",
+      "change": -1471,
+      "changePct": -3.24,
+      "changeDisplay": "-3.24% vs prior snap",
+      "asOf": "2026-12-16T05:00:00-07:00",
       "source": "Coinbase"
     },
     {
@@ -61,7 +61,7 @@
       "change": -81.59,
       "changePct": -1.15,
       "changeDisplay": "-1.15% vs prior close",
-      "asOf": "2026-12-15T05:00:00-07:00",
+      "asOf": "2026-12-16T05:00:00-07:00",
       "source": "Yahoo ^GSPC"
     },
     {
@@ -74,7 +74,7 @@
       "change": -0.024,
       "changePct": -0.49,
       "changeDisplay": "-0.02 pts vs prior close",
-      "asOf": "2026-12-15T05:00:00-07:00",
+      "asOf": "2026-12-16T05:00:00-07:00",
       "source": "Yahoo ^TNX"
     }
   ],
@@ -84,57 +84,57 @@
       "symbol": "ETH",
       "name": "Ethereum",
       "role": "Primary L1 settlement for agents",
-      "price": 1385.1,
-      "change24h": -4.61,
+      "price": 1373.64,
+      "change24h": -0.86,
       "change7d": null,
       "source": "Coinbase",
-      "asOf": "2026-12-15T05:00:00-07:00"
+      "asOf": "2026-12-16T05:00:00-07:00"
     },
     {
       "id": "sol",
       "symbol": "SOL",
       "name": "Solana",
       "role": "High-throughput L1",
-      "price": 55.73,
-      "change24h": -2.49,
+      "price": 55.3,
+      "change24h": -0.6,
       "change7d": null,
       "source": "Coinbase",
-      "asOf": "2026-12-15T05:00:00-07:00"
+      "asOf": "2026-12-16T05:00:00-07:00"
     },
     {
       "id": "fet",
       "symbol": "FET",
       "name": "Fetch.ai",
       "role": "Agent coin",
-      "price": 0.08402,
-      "change24h": -1.61,
+      "price": 0.08068,
+      "change24h": -3.37,
       "change7d": null,
       "source": "Coinbase",
-      "asOf": "2026-12-15T05:00:00-07:00"
+      "asOf": "2026-12-16T05:00:00-07:00"
     },
     {
       "id": "near",
       "symbol": "NEAR",
       "name": "NEAR Protocol",
       "role": "Intents / agent protocol",
-      "price": 2.307,
-      "change24h": -7.29,
+      "price": 2.215,
+      "change24h": -3.83,
       "change7d": null,
       "source": "Coinbase",
-      "asOf": "2026-12-15T05:00:00-07:00"
+      "asOf": "2026-12-16T05:00:00-07:00"
     }
   ],
   "bitcoinDetail": {
-    "price": 45364,
-    "change24h": -3.19,
+    "price": 43893,
+    "change24h": -3.12,
     "change7d": null,
-    "high24h": 47262,
-    "low24h": 43629,
+    "high24h": 46130,
+    "low24h": 43360,
     "marketCap": null,
     "ath": 126173,
     "athDate": "2025-10-06",
     "source": "Coinbase",
-    "asOf": "2026-12-15T05:00:00-07:00"
+    "asOf": "2026-12-16T05:00:00-07:00"
   },
   "tasks": [
     {
@@ -277,31 +277,31 @@
   ],
   "news": [
     {
-      "title": "BTC ~$45,364 (-3.18% vs prior snap; -3.19% 24h) — 24h low ~$43,629",
+      "title": "BTC ~$43,893 (-3.24% vs prior snap; -3.12% 24h) — 24h low ~$43,360",
       "source": "Coinbase",
-      "date": "2026-12-15",
-      "dateLabel": "Dec 15",
+      "date": "2026-12-16",
+      "dateLabel": "Dec 16",
       "url": "https://www.coinbase.com/price/bitcoin"
     },
     {
-      "title": "Agent basket: NEAR ~$2.307 (-7.29% 24h); FET ~$0.0840 (-1.61%); SOL ~$55.73 (-2.49%); ETH ~$1,385 (-4.61%)",
+      "title": "Agent basket: NEAR ~$2.215 (-3.83% 24h); FET ~$0.0807 (-3.37%); SOL ~$55.30 (-0.60%); ETH ~$1,374 (-0.86%)",
       "source": "Coinbase",
-      "date": "2026-12-15",
-      "dateLabel": "Dec 15",
+      "date": "2026-12-16",
+      "dateLabel": "Dec 16",
       "url": "https://www.coinbase.com/price/near"
     },
     {
-      "title": "Gold ~$3,698 (+0.25%); WTI ~$76.99 (-0.68% futures vs prior close); SPX 6,984.58 (-1.15%); US10Y 4.86%",
+      "title": "Gold ~$3,661 (-0.99%); WTI ~$76.90 (+1.08% futures vs prior close); SPX 6,984.58 (-1.15%); US10Y 4.86%",
       "source": "gold-api / Yahoo",
-      "date": "2026-12-15",
-      "dateLabel": "Dec 15",
+      "date": "2026-12-16",
+      "dateLabel": "Dec 16",
       "url": "https://finance.yahoo.com/quote/%5EGSPC"
     },
     {
-      "title": "Today · Tuesday: U15 C4 Practice · SPX 2 6:00 AM; Stick & Puck LEC Arena 3 (Burgundy) 4:00 PM. Wed Dec 16: Stick & Puck Aldergrove CC 5:45 PM; U17 Development · LEC 2 7:00 PM. Thu Dec 17: Stick & Puck LEC Arena 3 (Burgundy) 4:00 PM; U17 Game · vs Abbotsford 9:15 PM. Fri Dec 18: Stick & Puck Aldergrove CC 4:30 PM; U15 C4 Game · at C2 7:00 PM; U17 Game · vs Cloverdale 8:45 PM. Sat Dec 19: U15 C4 Development · with w/U15C1 10:45 AM. Sun Dec 20: U15 C4 League · vs Semiahmoo C6 1:45 PM; U17 Game · vs South Delta 6:15 PM.",
+      "title": "Today · Wednesday: Stick & Puck Aldergrove CC 5:45 PM; U17 Development · LEC 2 7:00 PM. Thu Dec 17: Stick & Puck LEC Arena 3 (Burgundy) 4:00 PM; U17 Game · vs Abbotsford 9:15 PM. Fri Dec 18: Stick & Puck Aldergrove CC 4:30 PM; U15 C4 Game · at C2 7:00 PM; U17 Game · vs Cloverdale 8:45 PM. Sat Dec 19: U15 C4 Development · with w/U15C1 10:45 AM. Sun Dec 20: U15 C4 League · vs Semiahmoo C6 1:45 PM; U17 Game · vs South Delta 6:15 PM. Tue Dec 22: Stick & Puck LEC Arena 3 (Burgundy) 4:00 PM.",
       "source": "TeamSnap / Google Calendar",
-      "date": "2026-12-15",
-      "dateLabel": "Dec 15",
+      "date": "2026-12-16",
+      "dateLabel": "Dec 16",
       "url": "https://www.teamsnap.com/"
     }
   ],
@@ -315,17 +315,17 @@
     "conditionsShort": "Wet and windy",
     "temp": {
       "highC": 8,
-      "lowC": 3,
+      "lowC": 2,
       "highF": 46,
-      "lowF": 37,
-      "displayC": "8° / 3°C",
-      "displayF": "46° / 37°F",
-      "currentC": 5,
-      "currentF": 41
+      "lowF": 36,
+      "displayC": "8° / 2°C",
+      "displayF": "46° / 36°F",
+      "currentC": 3,
+      "currentF": 37
     },
-    "rainChancePct": 94,
-    "asOf": "2026-12-15T05:00:00-07:00",
-    "asOfLabel": "Tue Dec 15, 2026 · ~5:00 AM PT"
+    "rainChancePct": 100,
+    "asOf": "2026-12-16T05:00:00-07:00",
+    "asOfLabel": "Wed Dec 16, 2026 · ~5:00 AM PT"
   },
   "workoutLog": [
     {
