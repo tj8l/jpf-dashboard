@@ -177,8 +177,8 @@ def rink_short(desc: str, loc: str, summary: str) -> tuple[str, str]:
             )
             room = rm.group(1).upper() if rm else "F"
             return f"LEC Room {room}", f"LEC Meeting Room {room} (Langley Events Centre)"
-        n = "1"
-        rm = re.search(r"rink\s*(\d+)", low)
+        n = "TBD" if "tbd" in low else "1"
+        rm = re.search(r"rink\s*#?\s*(\d+)", low)
         if rm:
             n = rm.group(1)
         return f"LEC {n}", f"LEC {n} (Langley Events Centre)"
