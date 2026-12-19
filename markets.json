@@ -1,60 +1,60 @@
 {
-  "asOf": "2026-12-18T05:00:00-07:00",
-  "note": "Fri morning PT — US equities not yet open; gold live (gold-api); WTI overnight futures (Yahoo); SPX/US10Y latest close (Yahoo); BTC Coinbase",
+  "asOf": "2026-12-19T05:00:00-07:00",
+  "note": "Sat morning PT — US equities not yet open; gold live (gold-api); WTI overnight futures (Yahoo); SPX/US10Y latest close (Yahoo); BTC Coinbase",
   "spots": [
     {
       "id": "gold",
       "name": "Spot gold",
       "symbol": "XAU",
-      "value": 3650.27,
+      "value": 3657.75,
       "unit": "USD/oz",
-      "change": "-0.74% vs prior snap",
+      "change": "+0.20% vs prior snap",
       "source": "gold-api.com",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-19",
       "status": "live"
     },
     {
       "id": "oil",
       "name": "Spot oil (WTI)",
       "symbol": "CL",
-      "value": 80.16,
+      "value": 81.25,
       "unit": "USD/bbl",
-      "change": "-1.66% vs prior close",
+      "change": "-0.32% vs prior close",
       "source": "Yahoo CL=F",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-19",
       "status": "live"
     },
     {
       "id": "btc",
       "name": "Spot BTC",
       "symbol": "BTC",
-      "value": 44431,
+      "value": 47217,
       "unit": "USD",
-      "change": "-2.76% vs prior snap",
+      "change": "+6.27% vs prior snap",
       "source": "Coinbase",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-19",
       "status": "live"
     },
     {
       "id": "spx",
       "name": "S&P 500",
       "symbol": "SPX",
-      "value": 7196.6,
+      "value": 7301.33,
       "unit": "index",
-      "change": "+3.19% vs prior close",
+      "change": "+1.46% vs prior close",
       "source": "Yahoo ^GSPC",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-19",
       "status": "live"
     },
     {
       "id": "us10y",
       "name": "US 10-year Treasury",
       "symbol": "US10Y",
-      "value": 4.971,
+      "value": 4.979,
       "unit": "%",
-      "change": "+0.08 pts vs prior close",
+      "change": "+0.01 pts vs prior close",
       "source": "Yahoo ^TNX",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-19",
       "status": "live"
     }
   ]
