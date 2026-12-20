@@ -1,20 +1,19 @@
 {
   "timezone": "America/Vancouver",
-  "fetchedAt": "2026-12-19T05:00:00-07:00",
+  "fetchedAt": "2026-12-20T05:00:00-07:00",
   "source": "Google Calendar (primary) + TeamSnap LANGLEY MHA U17 A1 + LANGLEY MHA U15 C4",
   "range": {
-    "start": "2026-12-19",
-    "end": "2026-12-25",
-    "label": "Dec 19–25 (next 7 days)"
+    "start": "2026-12-20",
+    "end": "2026-12-26",
+    "label": "Dec 20–26 (next 7 days)"
   },
   "notes": [
-    "Today Sat Dec 19: U15 C4 Development · with w/U15C1 10:45 AM @ LEC 3 (Langley Events Centre).",
-    "Sun Dec 20: U15 C4 League · vs Semiahmoo C6 1:45 PM @ South Surrey Arena; U17 Game · vs South Delta 6:15 PM @ LEC 1 (Langley Events Centre).",
+    "Today Sun Dec 20: U15 C4 League · vs Semiahmoo C6 1:45 PM @ South Surrey Arena; U17 Game · vs South Delta 6:15 PM @ LEC 1 (Langley Events Centre).",
     "Tue Dec 22: Stick & Puck · LEC Arena 3 (Burgundy) · ages 6-18 4:00 PM @ LEC Arena 3 (Burgundy).",
     "Wed Dec 23: Stick & Puck · Aldergrove CC · ages 7+ 5:45 PM @ Aldergrove Community Centre.",
     "Thu Dec 24: Stick & Puck · LEC Arena 3 (Burgundy) · ages 13-18 4:00 PM @ LEC Arena 3 (Burgundy).",
     "Fri Dec 25: Stick & Puck · Aldergrove CC · ages 7+ 4:30 PM @ Aldergrove Community Centre.",
-    "Beyond 7-day day-list window: Sun Dec 27 (U17 Game); Mon Dec 28 (U17 Game); Tue Dec 29 (U17 Game, U17 HOLD, Stick & Puck); Wed Dec 30 (U17 HOLD, Stick & Puck) — still in calendar.json events.",
+    "Beyond 7-day day-list window: Sun Dec 27 (U17 Game); Mon Dec 28 (U17 Game); Tue Dec 29 (U17 Game, U17 HOLD, Stick & Puck); Wed Dec 30 (U17 HOLD, Stick & Puck); Thu Dec 31 (Stick & Puck) — still in calendar.json events.",
     "TeamSnap LANGLEY MHA U17 A1 + U15 C4 is source of truth for both teams' ice; Amanda/Google U17 and Google U15 C/C4 ice replaced. MMA, personal, and PCAHA meetings preserved. PCAHA dates from 2026–2027 Bulletin #5. Google Calendar primary refreshed this morning; personal events unchanged after UTC-7 wall-clock correction. Stale Google C4/U15 ice left off the board. MMA A wall times kept at 4:00 PM–12:00 AM PT (spreadsheet / existing board)."
   ],
   "events": [
@@ -491,14 +490,6 @@
       "end": "2026-12-18T17:30:00-07:00",
       "whenLabel": "Fri Dec 18 · 4:30 PM–5:30 PM PT",
       "description": "Drop-in stick and puck with Barrett (13). CSA helmet recommended. Online booking opens 23 hours before; drop-in allowed as space permits. Recurring Fridays."
-    },
-    {
-      "id": "ts-u15-10816643-377057386",
-      "summary": "U15 C4 Development · with w/U15C1",
-      "location": "LEC 3 (Langley Events Centre)",
-      "start": "2026-12-19T10:45:00-07:00",
-      "end": "2026-12-19T11:45:00-07:00",
-      "whenLabel": "Sat Dec 19 · 10:45 AM–11:45 AM PT"
     },
     {
       "id": "ts-u15-10816643-376451397",
