@@ -1,19 +1,20 @@
 {
   "timezone": "America/Vancouver",
-  "fetchedAt": "2026-12-21T05:00:00-07:00",
+  "fetchedAt": "2026-12-22T05:00:00-07:00",
   "source": "Google Calendar (primary) + TeamSnap LANGLEY MHA U17 A1 + LANGLEY MHA U15 C4",
   "range": {
-    "start": "2026-12-21",
-    "end": "2026-12-27",
-    "label": "Dec 21–27 (next 7 days)"
+    "start": "2026-12-22",
+    "end": "2026-12-28",
+    "label": "Dec 22–28 (next 7 days)"
   },
   "notes": [
-    "Tue Dec 22: Stick & Puck · LEC Arena 3 (Burgundy) · ages 6-18 4:00 PM @ LEC Arena 3 (Burgundy).",
+    "Today Tue Dec 22: Stick & Puck · LEC Arena 3 (Burgundy) · ages 6-18 4:00 PM @ LEC Arena 3 (Burgundy).",
     "Wed Dec 23: Stick & Puck · Aldergrove CC · ages 7+ 5:45 PM @ Aldergrove Community Centre.",
     "Thu Dec 24: Stick & Puck · LEC Arena 3 (Burgundy) · ages 13-18 4:00 PM @ LEC Arena 3 (Burgundy).",
     "Fri Dec 25: Stick & Puck · Aldergrove CC · ages 7+ 4:30 PM @ Aldergrove Community Centre.",
     "Sun Dec 27: U17 Game · vs Chilliwack U18 A2 5:00 PM @ Sardis Sports Complex - Rink 3.",
-    "Beyond 7-day day-list window: Mon Dec 28 (U17 Game); Tue Dec 29 (U17 Game, U17 HOLD, Stick & Puck); Wed Dec 30 (U17 HOLD, Stick & Puck); Thu Dec 31 (Stick & Puck); Fri Jan 1 (Stick & Puck) — still in calendar.json events.",
+    "Mon Dec 28: U17 Game · vs Victoria Admirals 11:15 AM @ Sardis Sports Complex - Rink 1.",
+    "Beyond 7-day day-list window: Tue Dec 29 (U17 Game, U17 HOLD, Stick & Puck); Wed Dec 30 (U17 HOLD, Stick & Puck); Thu Dec 31 (Stick & Puck); Fri Jan 1 (Stick & Puck) — still in calendar.json events.",
     "TeamSnap LANGLEY MHA U17 A1 + U15 C4 is source of truth for both teams' ice; Amanda/Google U17 and Google U15 C/C4 ice replaced. MMA, personal, and PCAHA meetings preserved. PCAHA dates from 2026–2027 Bulletin #5. Google Calendar primary refreshed this morning; personal events unchanged after UTC-7 wall-clock correction. Stale Google C4/U15 ice left off the board. MMA A wall times kept at 4:00 PM–12:00 AM PT (spreadsheet / existing board)."
   ],
   "events": [
