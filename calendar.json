@@ -1,20 +1,20 @@
 {
   "timezone": "America/Vancouver",
-  "fetchedAt": "2026-12-25T05:00:00-07:00",
+  "fetchedAt": "2026-12-26T05:00:00-07:00",
   "source": "Google Calendar (primary) + TeamSnap LANGLEY MHA U17 A1 + LANGLEY MHA U15 C4",
   "range": {
-    "start": "2026-12-25",
-    "end": "2026-12-31",
-    "label": "Dec 25–31 (next 7 days)"
+    "start": "2026-12-26",
+    "end": "2027-01-01",
+    "label": "Dec 26–Jan 1 (next 7 days)"
   },
   "notes": [
-    "Today Fri Dec 25: Stick & Puck · Aldergrove CC · ages 7+ 4:30 PM @ Aldergrove Community Centre.",
     "Sun Dec 27: U17 Game · vs Chilliwack U18 A2 5:00 PM @ Sardis Sports Complex - Rink 3.",
     "Mon Dec 28: U17 Game · vs Victoria Admirals 11:15 AM @ Sardis Sports Complex - Rink 1.",
     "Tue Dec 29: U17 Game · vs Cloverdale U18 A2 8:30 AM @ Sardis Sports Complex - Rink 2; U17 HOLD · Sardis Sports Complex - Rink TBD 3:00 PM @ Sardis Sports Complex - Rink TBD; Stick & Puck · LEC Arena 3 (Burgundy) · ages 6-18 4:00 PM @ LEC Arena 3 (Burgundy).",
     "Wed Dec 30: U17 HOLD · Sardis Sports Complex - Rink TBD 10:15 AM @ Sardis Sports Complex - Rink TBD; Stick & Puck · Aldergrove CC · ages 7+ 5:45 PM @ Aldergrove Community Centre.",
     "Thu Dec 31: Stick & Puck · LEC Arena 3 (Burgundy) · ages 13-18 4:00 PM @ LEC Arena 3 (Burgundy).",
-    "Beyond 7-day day-list window: Fri Jan 1 (Stick & Puck); Mon Jan 4 (U17 Practice); Tue Jan 5 (U15 C4 Practice, Stick & Puck) — still in calendar.json events.",
+    "Fri Jan 1: Stick & Puck · Aldergrove CC · ages 7+ 4:30 PM @ Aldergrove Community Centre.",
+    "Beyond 7-day day-list window: Mon Jan 4 (U17 Practice); Tue Jan 5 (U15 C4 Practice, Stick & Puck); Wed Jan 6 (Stick & Puck, U17 Development) — still in calendar.json events.",
     "TeamSnap LANGLEY MHA U17 A1 + U15 C4 is source of truth for both teams' ice; Amanda/Google U17 and Google U15 C/C4 ice replaced. MMA, personal, and PCAHA meetings preserved. PCAHA dates from 2026–2027 Bulletin #5. Google Calendar primary refreshed this morning; personal events unchanged after UTC-7 wall-clock correction. Stale Google C4/U15 ice left off the board. MMA A wall times kept at 4:00 PM–12:00 AM PT (spreadsheet / existing board)."
   ],
   "events": [
