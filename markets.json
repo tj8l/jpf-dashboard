@@ -1,38 +1,38 @@
 {
-  "asOf": "2026-12-27T05:00:00-07:00",
-  "note": "Sun morning PT — US equities not yet open; gold live (gold-api); WTI overnight futures (Yahoo); SPX/US10Y latest close (Yahoo); BTC Coinbase",
+  "asOf": "2026-12-28T05:00:00-07:00",
+  "note": "Mon morning PT — US equities not yet open; gold live (gold-api); WTI overnight futures (Yahoo); SPX/US10Y latest close (Yahoo); BTC Coinbase",
   "spots": [
     {
       "id": "gold",
       "name": "Spot gold",
       "symbol": "XAU",
-      "value": 3636.99,
+      "value": 3596.79,
       "unit": "USD/oz",
-      "change": "+0.00% vs prior snap",
+      "change": "-1.11% vs prior snap",
       "source": "gold-api.com",
-      "asOf": "2026-12-27",
+      "asOf": "2026-12-28",
       "status": "live"
     },
     {
       "id": "oil",
       "name": "Spot oil (WTI)",
       "symbol": "CL",
-      "value": 80.63,
+      "value": 81.26,
       "unit": "USD/bbl",
-      "change": "-0.81% vs prior close",
+      "change": "+0.41% vs prior close",
       "source": "Yahoo CL=F",
-      "asOf": "2026-12-27",
+      "asOf": "2026-12-28",
       "status": "live"
     },
     {
       "id": "btc",
       "name": "Spot BTC",
       "symbol": "BTC",
-      "value": 49870,
+      "value": 48187,
       "unit": "USD",
-      "change": "+1.26% vs prior snap",
+      "change": "-3.37% vs prior snap",
       "source": "Coinbase",
-      "asOf": "2026-12-27",
+      "asOf": "2026-12-28",
       "status": "live"
     },
     {
@@ -43,7 +43,7 @@
       "unit": "index",
       "change": "+0.71% vs prior close",
       "source": "Yahoo ^GSPC",
-      "asOf": "2026-12-27",
+      "asOf": "2026-12-28",
       "status": "live"
     },
     {
@@ -54,7 +54,7 @@
       "unit": "%",
       "change": "+0.00 pts vs prior close",
       "source": "Yahoo ^TNX",
-      "asOf": "2026-12-27",
+      "asOf": "2026-12-28",
       "status": "live"
     }
   ]
