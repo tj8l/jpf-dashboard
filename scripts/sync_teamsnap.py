@@ -272,6 +272,12 @@ def normalize_title(summary: str, rink_token: str, team: dict) -> str:
         return f"{prefix} Parent's Meeting · {rink_token}"
     if "photo" in low:
         return f"{prefix} Team Photo · {rink_token}"
+    semi = re.search(r"(?i)\b(quarter|semi)[\s-]*finals?\b", s)
+    if semi and "hold" not in low:
+        cleaned = re.sub(r"\(\s*\d+\s*(?:vs\.?|versus)\s*\d+\s*\)", "", s, flags=re.I)
+        opp = opponent_from_summary(cleaned, team_name, prefix)
+        label = "Quarterfinal" if semi.group(1).lower() == "quarter" else "Semifinal"
+        return f"{prefix} {label} Game · vs {opp}" if opp else f"{prefix} {label} Game · {rink_token}"
     if "hold" in low:
         return f"{prefix} HOLD · {rink_token}"
     if "dryland" in low:
