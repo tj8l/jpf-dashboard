@@ -2008,6 +2008,116 @@ window.__JPF_BAKED__ = {"calendar.json": {"timezone": "America/Vancouver", "fetc
 })();
 </script>
 
+
+<style id="hud-theme">
+  /* Futuristic tactical HUD · obsidian / carbon / white / crimson */
+  :root { --hud-crimson: #d9232e; --hud-crimson-hi: #ff3b47; --hud-line: rgba(217,35,46,0.38); --hud-glass: rgba(14,14,16,0.72); }
+  html { background: #070708; }
+  body {
+    background:
+      radial-gradient(900px 520px at 50% -120px, rgba(217,35,46,0.16), transparent 62%),
+      radial-gradient(700px 420px at 100% 100%, rgba(217,35,46,0.06), transparent 60%),
+      linear-gradient(180deg, #0a0a0c 0%, #070708 100%) !important;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(245,245,245,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,245,245,0.035) 1px, transparent 1px),
+      linear-gradient(rgba(217,35,46,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(217,35,46,0.05) 1px, transparent 1px);
+    background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.35));
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.35));
+  }
+  .wrap { position: relative; z-index: 1; max-width: 1240px; }
+
+  .mission, header.top, .card, .wx {
+    position: relative;
+    background: var(--hud-glass) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
+    border: 1px solid rgba(245,245,245,0.10);
+    border-radius: 2px !important;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.6), 0 18px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+  .mission { border-left: 3px solid #f5c542; }
+  header.top { border-bottom: 1px solid var(--hud-line); padding: 18px 20px; margin-bottom: 18px; }
+  .card, .wx { border-top: 1px solid var(--hud-line); }
+
+  /* Corner brackets on major panels */
+  .card::before, .card::after, .wx::before, .wx::after, header.top::before, header.top::after {
+    content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none;
+    border-color: var(--hud-crimson-hi); border-style: solid; opacity: 0.9;
+  }
+  .card::before, .wx::before, header.top::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .card::after, .wx::after, header.top::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+  h1, h2, .card h2, .wx-loc { font-family: var(--sans); font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; }
+  .card h2::before { content: "// "; color: var(--hud-crimson-hi); font-family: var(--mono); letter-spacing: 0; }
+
+  .live-clock, .date, #live-clock, .critical-score, .h75-day, .h75-streak, .hud-progress-val,
+  .cal-time, .weekbar .dow .d, .weekbar .dow .k, .wx-hi, .wx-f, .wx-chip dd, #cal-month {
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+  }
+  .live-clock, #live-clock { letter-spacing: 0.06em; text-shadow: 0 0 12px rgba(217,35,46,0.45); }
+  .btn { border-radius: 2px !important; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; font-size: 12px; }
+  .btn-primary { box-shadow: 0 0 14px rgba(217,35,46,0.35); }
+
+  /* Top grid: Operator Standard | 75 Hard */
+  .daily-discipline { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; margin: 0 0 18px; align-items: stretch; }
+  #operator, #health { border-top: 2px solid var(--hud-crimson) !important; }
+  @media (max-width: 880px) { .daily-discipline { grid-template-columns: minmax(0, 1fr); } }
+
+  .critical-score, .h75-day { text-shadow: none; }
+  .critical-score.is-win { box-shadow: 0 0 16px rgba(217,35,46,0.65); }
+  .critical-check:checked, .h75-check:checked { box-shadow: 0 0 12px rgba(217,35,46,0.75); }
+
+  /* Progress bars */
+  .hud-progress { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; margin: 10px 0 0; }
+  .hud-progress-name { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); min-width: 72px; }
+  .hud-progress-track { position: relative; height: 8px; background: rgba(245,245,245,0.06); border: 1px solid rgba(245,245,245,0.12); overflow: hidden; }
+  .hud-progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #8f141c, var(--hud-crimson-hi)); box-shadow: 0 0 10px rgba(217,35,46,0.6); transition: width 240ms ease; }
+  .hud-progress-val { font-size: 12px; font-weight: 700; color: #f5f5f5; min-width: 44px; text-align: right; }
+  #operator .hud-progress { margin: 14px 0 0; }
+
+  /* 75 Hard counter */
+  .h75-counter { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--hud-line); background: rgba(217,35,46,0.06); }
+  .h75-counter-main { display: flex; flex-direction: column; gap: 2px; }
+  .h75-day { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: 0.04em; color: #fff; line-height: 1.1; }
+  .h75-streak { font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: var(--hud-crimson-hi); }
+  .h75-adjust { display: flex; gap: 6px; align-items: center; }
+  .h75-step { min-width: 38px; font-size: 18px !important; line-height: 1; padding: 4px 10px !important; }
+  #streak-reset[data-armed="1"] { background: var(--hud-crimson); color: #fff; border-color: var(--hud-crimson); }
+  .h75-status { margin: 12px 0 6px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .h75-status.is-complete { color: var(--hud-crimson-hi); font-weight: 800; }
+  .h75-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
+  .h75-row label { display: grid; grid-template-columns: 24px minmax(0, 1fr) 28px; align-items: center; gap: 12px; padding: 10px 12px; background: #1b1b1e; border: 1px solid var(--line); border-radius: 2px; cursor: pointer; }
+  .h75-row.is-done label { background: rgba(217,35,46,0.12); border-color: rgba(217,35,46,0.55); }
+  .h75-num { color: #e62e3a; font-family: var(--mono); font-weight: 800; font-size: 16px; }
+  .h75-label { font-weight: 700; }
+  .h75-row.is-done .h75-label { text-decoration: line-through; text-decoration-color: rgba(245,245,245,0.45); }
+  .h75-check { appearance: none; -webkit-appearance: none; width: 25px; height: 25px; margin: 0; border: 2px solid #e62e3a; border-radius: 2px; background: #0b0b0c; cursor: pointer; display: grid; place-items: center; }
+  .h75-check:checked { background: #d9232e; border-color: #d9232e; }
+  .h75-check:checked::after { content: ""; width: 7px; height: 12px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
+  .h75-check:focus-visible { outline: 2px solid #f5f5f5; outline-offset: 3px; }
+  #health.is-complete { box-shadow: 0 0 0 1px rgba(217,35,46,0.6), 0 0 28px rgba(217,35,46,0.25), 0 18px 40px rgba(0,0,0,0.45); }
+  #health .edit-hint { margin-top: 10px; }
+
+  /* Calendar + weather stay readable; keep shift/hockey colors untouched */
+  #calendar { margin-bottom: 18px; }
+  .wx { margin-top: 0; }
+  #calendar .ws-link { border-radius: 2px !important; background: transparent !important; border: 1px solid var(--hud-line); color: #f5f5f5 !important; text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px !important; }
+  #calendar .cal-views button { border-radius: 2px !important; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; }
+  #calendar .cal-views button.on { border-color: var(--hud-crimson) !important; box-shadow: 0 0 10px rgba(217,35,46,0.35); }
+  footer.foot { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+  @media (prefers-reduced-motion: reduce) { .hud-progress-fill { transition: none; } }
+  .critical-head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .op-launch { display: inline-block; padding: 4px 10px; border: 1px solid var(--hud-line); background: rgba(217,35,46,0.08); color: #f5f5f5; text-decoration: none; font-family: var(--mono); white-space: nowrap; }
+  .op-launch:hover, .op-launch:focus-visible { border-color: var(--hud-crimson-hi); box-shadow: 0 0 12px rgba(217,35,46,0.45); outline: none; }
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -2030,27 +2140,19 @@ window.__JPF_BAKED__ = {"calendar.json": {"timezone": "America/Vancouver", "fetc
       </div>
     </header>
 
-<section class="btc-hero" id="btc-hero" tabindex="0" role="button" aria-label="Open Bitcoin detail — live price">
-      <div class="btc-hero-main">
-        <p class="btc-hero-kicker">Live · Crypto</p>
-        <h2 class="btc-hero-name">Bitcoin</h2>
-        <div class="btc-hero-px" id="btc-hero-px">$87,137</div>
-        <div class="btc-hero-meta">
-          <span class="chg down" id="btc-hero-chg">−0.85% 24h · +5.62% 7d</span>
-          <span class="btc-hero-stamp" id="btc-hero-stamp" aria-live="polite">Snapshot · Sun Sep 20, 2026 · 9:17 AM PT</span>
-        </div>
-      </div>
-      <div class="btc-hero-actions">
-        <button type="button" class="btn btn-primary" id="btn-btc-hero-refresh" title="Fetch live BTC/USD (Coinbase first, CoinGecko fallback)">Refresh</button>
-        <button type="button" class="btn btn-ghost" id="btn-btc-hero-chart" title="Open Bitcoin 24h chart">24h chart</button>
-      </div>
-    </section>
-
 <div class="daily-discipline">
       <section class="card" id="operator">
         <div class="card-head">
           <h2>Operator Standard · 5 Critical Tasks</h2>
-          <span class="critical-score" id="critical-score" aria-live="polite">0/5</span>
+          <div class="critical-head-actions">
+            <a class="btn btn-sm op-launch" id="operator-launch" href="https://app.operatorstandard.com/daily-briefing" target="_blank" rel="noopener noreferrer" title="Open The Operator Standard daily briefing">Daily Briefing ↗</a>
+            <span class="critical-score" id="critical-score" aria-live="polite">0/5</span>
+          </div>
+        </div>
+        <div class="hud-progress">
+          <span class="hud-progress-name">Progress</span>
+          <div class="hud-progress-track" role="progressbar" aria-label="Critical tasks done" aria-valuemin="0" aria-valuemax="5"><div class="hud-progress-fill" id="critical-bar"></div></div>
+          <span class="hud-progress-val" id="critical-bar-label">0/5</span>
         </div>
         <ol class="critical-list" id="critical-list">
           <li class="critical-row" data-critical="0">
@@ -2085,45 +2187,37 @@ window.__JPF_BAKED__ = {"calendar.json": {"timezone": "America/Vancouver", "fetc
           <span class="critical-error" id="critical-error" role="status"></span>
         </div>
       </section>
-      <section class="card span-2" id="health">
+      <section class="card" id="health">
         <div class="card-head">
-          <h2>Health &amp; habits · 75 HARD</h2>
+          <h2>75 Hard · Daily Habits</h2>
           <span class="save-hint" id="habits-save-hint" aria-live="polite"></span>
         </div>
-        <p class="lede" id="habits-status">75 HARD · Complete all six tasks every day. Tap today’s ring to mark done.</p>
-        <div id="habits-list"></div>
-        <div class="edit-bar">
-          <button type="button" class="btn btn-primary" id="add-habit">Add habit</button>
-        </div>
-        <p class="edit-hint">Edits are browser-local. Rings for other days stay visible; only today is one-tap. Use Reset to defaults above to clear local overrides.</p>
-      </section>
-      </div>
-
-<section class="card tasks-compact" id="tasks">
-        <div class="card-head">
-          <h2>To-do</h2>
-          <span class="save-hint" id="tasks-save-hint" aria-live="polite"></span>
-        </div>
-        <p class="lede todo-lede-short">Quick checklist — Enter to add.</p>
-        <div class="todo-chrome">
-          <form class="todo-quickadd" id="todo-quickadd" autocomplete="off">
-            <input class="todo-quick-title" id="todo-quick-title" type="text" placeholder="Add a to-do…" aria-label="New to-do title">
-            <input class="todo-quick-due" id="todo-quick-due" type="date" aria-label="Optional due date" title="Optional due date">
-            <button type="button" class="btn btn-primary" id="add-task">Add</button>
-          </form>
-          <div class="todo-filters" role="tablist" aria-label="To-do filter">
-            <button type="button" class="todo-tab is-active" data-filter="open" aria-pressed="true">Open <span class="n" id="todo-n-open">0</span></button>
-            <button type="button" class="todo-tab" data-filter="done" aria-pressed="false">Done <span class="n" id="todo-n-done">0</span></button>
-            <button type="button" class="todo-tab" data-filter="all" aria-pressed="false">All <span class="n" id="todo-n-all">0</span></button>
+        <div class="h75-counter" aria-live="polite">
+          <div class="h75-counter-main">
+            <span class="h75-day" id="h75-day">DAY 0 / 75</span>
+            <span class="h75-streak" id="h75-streak">0 CONTINUOUS DAYS</span>
+          </div>
+          <div class="h75-adjust" role="group" aria-label="Adjust continuous days">
+            <button type="button" class="btn btn-sm h75-step" id="streak-minus" aria-label="Decrease continuous days">−</button>
+            <button type="button" class="btn btn-sm h75-step" id="streak-plus" aria-label="Increase continuous days">+</button>
+            <button type="button" class="btn btn-sm" id="streak-reset" title="Set the continuous-day count to 0">Reset</button>
           </div>
         </div>
-        <div id="tasks-list" class="todo-list"></div>
-        <div class="edit-bar">
-          <button type="button" class="btn" id="clear-todos" title="Remove every to-do">Clear all to-dos</button>
-          <button type="button" class="btn btn-danger" id="reset-local" title="Clear browser overrides for tasks and habits">Reset to defaults</button>
+        <div class="hud-progress">
+          <span class="hud-progress-name">Today</span>
+          <div class="hud-progress-track" role="progressbar" aria-label="75 Hard tasks done today" aria-valuemin="0" aria-valuemax="6"><div class="hud-progress-fill" id="h75-today-bar"></div></div>
+          <span class="hud-progress-val" id="h75-today-label">0/6</span>
         </div>
-        <p class="edit-hint todo-hint-short">Saved on this phone/browser.</p>
+        <div class="hud-progress">
+          <span class="hud-progress-name">Challenge</span>
+          <div class="hud-progress-track" role="progressbar" aria-label="75 Hard continuous days" aria-valuemin="0" aria-valuemax="75"><div class="hud-progress-fill" id="h75-days-bar"></div></div>
+          <span class="hud-progress-val" id="h75-days-label">0/75</span>
+        </div>
+        <p class="lede h75-status" id="habits-status">Today · 0/6</p>
+        <ul class="h75-list" id="habits-list"></ul>
+        <p class="edit-hint">Tap a task to mark it done. Checks clear at midnight PT. Miss a day and the continuous count restarts at 0.</p>
       </section>
+      </div>
 
 <section class="card card-full" id="calendar">
         <h2>Calendar</h2>
@@ -2214,153 +2308,6 @@ window.__JPF_BAKED__ = {"calendar.json": {"timezone": "America/Vancouver", "fetc
 
     
 
-    <section class="strip" aria-label="Primary markets">
-      <article class="spot" id="spot-xau" data-asset="xau" tabindex="0" role="button" aria-label="Open spot gold detail">
-        <span class="open-hint">Open</span>
-        <div class="row"><span class="name">Spot gold</span><span class="ticker">XAU</span></div>
-        <div class="px" id="xau-spot-px">$4,315</div>
-        <div class="unit">USD / oz</div>
-        <span class="chg up" id="xau-spot-chg">-0.73% vs prior</span>
-        <div class="spot-actions">
-          <button type="button" class="btn-mini btn-open-asset" data-asset="xau" title="Open gold detail &amp; chart">Open</button>
-        </div>
-        <div class="meta" id="xau-spot-meta">gold-api.com · Wed Sep 23, 2026 · 5:27 AM PT<br>Live ~$4,315/oz.</div>
-      </article>
-      <article class="spot" id="spot-wti" data-asset="wti" tabindex="0" role="button" aria-label="Open spot oil WTI detail">
-        <span class="open-hint">Open</span>
-        <div class="row"><span class="name">Spot oil</span><span class="ticker">CL · WTI</span></div>
-        <div class="px" id="wti-spot-px">$90.63</div>
-        <div class="unit">USD / bbl</div>
-        <span class="chg down" id="wti-spot-chg">-4.19%</span>
-        <div class="spot-actions">
-          <button type="button" class="btn-mini btn-open-asset" data-asset="wti" title="Open WTI detail &amp; chart">Open</button>
-        </div>
-        <div class="meta" id="wti-spot-meta">Yahoo CL=F · Wed Sep 23, 2026 · 5:27 AM PT<br>Live ~$90.63 (-4.19% vs prior close).</div>
-      </article>
-      <article class="spot btc-spot" id="spot-btc" data-asset="btc" tabindex="0" role="button" aria-label="Open Bitcoin detail">
-        <span class="open-hint">Open</span>
-        <div class="row"><span class="name">Spot Bitcoin</span><span class="ticker">BTC</span></div>
-        <div class="px" id="btc-spot-px">$85,474</div>
-        <div class="unit">USD</div>
-        <span class="chg down" id="btc-spot-chg">-0.63% 24h</span>
-        <div class="btc-actions spot-actions">
-          <button type="button" class="btn-mini" id="btn-btc-refresh" title="Fetch live BTC/USD (Coinbase first, CoinGecko fallback)">Refresh BTC</button>
-          <button type="button" class="btn-mini btn-open-asset" id="btn-btc-chart" data-asset="btc" title="Open Bitcoin detail &amp; 24h chart">Open</button>
-        </div>
-        <div class="btc-live-stamp" id="btc-live-stamp" aria-live="polite">Coinbase · Sun Sep 20, 2026 · 9:17 AM PT</div>
-        <div class="meta" id="btc-spot-meta">~$81,119 (−0.85% 24h · +5.62% 7d); Coinbase live Sunday morning. · Sun Sep 20, 2026 · 9:17 AM PT</div>
-      </article>
-      <article class="spot" id="spot-spx" data-asset="spx" tabindex="0" role="button" aria-label="Open S&amp;P 500 detail">
-        <span class="open-hint">Open</span>
-        <div class="row"><span class="name">S&amp;P 500</span><span class="ticker">SPX</span></div>
-        <div class="px" id="spx-spot-px">7,764.64</div>
-        <div class="unit">index</div>
-        <span class="chg flat" id="spx-spot-chg">0.00%</span>
-        <div class="spot-actions">
-          <button type="button" class="btn-mini btn-open-asset" data-asset="spx" title="Open S&amp;P 500 detail &amp; chart">Open</button>
-        </div>
-        <div class="meta" id="spx-spot-meta">Yahoo ^GSPC · Wed Sep 23, 2026 · 5:27 AM PT<br>Session ~7,764.64.</div>
-      </article>
-      <article class="spot" id="spot-us10y" data-asset="us10y" tabindex="0" role="button" aria-label="Open US 10-year detail">
-        <span class="open-hint">Open</span>
-        <div class="row"><span class="name">US 10-year</span><span class="ticker">US10Y</span></div>
-        <div class="px" id="us10y-spot-px">5.184%</div>
-        <div class="unit">yield</div>
-        <span class="chg up" id="us10y-spot-chg">+0.022 pts vs Fri</span>
-        <div class="spot-actions">
-          <button type="button" class="btn-mini btn-open-asset" data-asset="us10y" title="Open US 10-year detail &amp; chart">Open</button>
-        </div>
-        <div class="meta" id="us10y-spot-meta">Yahoo ^TNX · Sat Sep 26, 2026 · 5:10 AM PT<br>~5.184% (Fri close). Live CNBC US10Y + Yahoo fallback.</div>
-      </article>
-    </section>
-
-    <div class="grid">
-      <section class="card" id="investments">
-        <h2>Investments &amp; crypto</h2>
-        <p class="lede">Five-spot tape above is the core. Below: Bitcoin hold + agent-settlement watchlist.</p>
-        <div class="btc-hold"><strong>Bitcoin · long-term hold.</strong> DCA on a regular cadence. The CPI session is noise, not a reason to trade.</div>
-        <div class="btc-toolbar">
-          <button type="button" class="btn btn-primary" id="btn-btc-refresh-card" title="Fetch live BTC/USD (Coinbase first, CoinGecko fallback)">Refresh BTC</button>
-          <button type="button" class="btn btn-ghost btn-open-asset" id="btn-btc-chart-card" data-asset="btc" title="Open Bitcoin detail &amp; chart">Open chart</button>
-          <span class="btc-live-stamp" id="btc-live-stamp-card" aria-live="polite">Coinbase · Sun Sep 20, 2026 · 9:17 AM PT</span>
-        </div>
-        <dl class="btc-stats">
-          <div class="stat"><dt>BTC spot</dt><dd id="btc-stat-px">$87,137</dd></div>
-          <div class="stat"><dt>24h range</dt><dd id="btc-stat-range">$80,085 – $81,830</dd></div>
-          <div class="stat"><dt>Market cap</dt><dd id="btc-stat-mcap">$1.62T</dd></div>
-          <div class="stat"><dt>ATH (Oct 2025)</dt><dd id="btc-stat-ath">$126,080</dd></div>
-        </dl>
-        <table class="wl">
-          <thead>
-            <tr>
-              <th>Watchlist</th>
-              <th class="num">Price</th>
-              <th class="num">24h</th>
-              <th class="num">7d</th>
-              <th class="num"></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="wl-row" data-asset="eth" tabindex="0" role="button" aria-label="Open Ethereum detail">
-              <td><span class="sym">ETH</span><span class="role">Primary L1 settlement for agents</span></td>
-              <td class="num px-cell" id="eth-wl-px">$2,395.97</td>
-              <td class="num"><span class="chg down" id="eth-wl-chg24">−3.1%</span></td>
-              <td class="num"><span class="chg down" id="eth-wl-chg7">−2.9%</span></td>
-              <td class="wl-open"><button type="button" class="btn-mini btn-open-asset" data-asset="eth" title="Open ETH chart">Open</button></td>
-            </tr>
-            <tr class="wl-row" data-asset="sol" tabindex="0" role="button" aria-label="Open Solana detail">
-              <td><span class="sym">SOL</span><span class="role">High-throughput agent txs</span></td>
-              <td class="num px-cell" id="sol-wl-px">$96.89</td>
-              <td class="num"><span class="chg down" id="sol-wl-chg24">−3.5%</span></td>
-              <td class="num"><span class="chg down" id="sol-wl-chg7">−4.6%</span></td>
-              <td class="wl-open"><button type="button" class="btn-mini btn-open-asset" data-asset="sol" title="Open SOL chart">Open</button></td>
-            </tr>
-            <tr class="wl-row" data-asset="usdc" tabindex="0" role="button" aria-label="Open USDC detail">
-              <td><span class="sym">USDC</span><span class="role">Stable unit for on-chain payments</span></td>
-              <td class="num px-cell" id="usdc-wl-px">$1.00</td>
-              <td class="num"><span class="chg flat" id="usdc-wl-chg24">0.0%</span></td>
-              <td class="num"><span class="chg flat" id="usdc-wl-chg7">0.0%</span></td>
-              <td class="wl-open"><button type="button" class="btn-mini btn-open-asset" data-asset="usdc" title="Open USDC chart">Open</button></td>
-            </tr>
-            <tr class="wl-row" data-asset="fet" tabindex="0" role="button" aria-label="Open FET detail">
-              <td><span class="sym">FET</span><span class="role">ASI Alliance / agent-economy token</span></td>
-              <td class="num px-cell" id="fet-wl-px">$0.150</td>
-              <td class="num"><span class="chg down" id="fet-wl-chg24">−5.8%</span></td>
-              <td class="num"><span class="chg down" id="fet-wl-chg7">−11.8%</span></td>
-              <td class="wl-open"><button type="button" class="btn-mini btn-open-asset" data-asset="fet" title="Open FET chart">Open</button></td>
-            </tr>
-            <tr class="wl-row" data-asset="near" tabindex="0" role="button" aria-label="Open NEAR detail">
-              <td><span class="sym">NEAR</span><span class="role">Intents / agent protocol</span></td>
-              <td class="num px-cell" id="near-wl-px">$2.331</td>
-              <td class="num"><span class="chg down" id="near-wl-chg24">−1.0%</span></td>
-              <td class="num"><span class="chg down" id="near-wl-chg7">−6.0%</span></td>
-              <td class="wl-open"><button type="button" class="btn-mini btn-open-asset" data-asset="near" title="Open NEAR chart">Open</button></td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="edit-hint">Watchlist and notes edit in <code>data.json</code>. Click a row or <strong>Open</strong> for live price + chart. Prices: Coinbase / Yahoo / gold-api snapshot, Wed Sep 16, 2026 · 4:05 PM PT.</p>
-      </section>
-
-
-      
-
-                        <section class="card" id="news">
-        <h2>News &amp; market pulse</h2>
-                                                        <p class="lede">Real headlines, fetched Wed Sep 16, 2026 · 3:55 AM PT.</p>
-                                <ul class="news">
-          <li><a href="https://www.cryptotimes.io/2026/09/16/what-to-expect-from-todays-fomc-meeting-warshs-first-fed-rate-hike-vote-dot-plot-and-bitcoin-reaction/" target="_blank" rel="noopener">FOMC today ~11 AM PT — hike widely expected; Warsh presser + dots in focus (decision not yet out)</a><span class="news-meta">Crypto Times · Sep 16</span></li>
-          <li><a href="https://www.coindesk.com/markets/2026/09/16/fed-meeting-is-shaping-up-to-be-a-nightmare-for-warsh-bitcoin-might-still-shine" target="_blank" rel="noopener">Fed meeting shaping up as a stress test for Warsh — BTC still in play</a><span class="news-meta">CoinDesk · Sep 16</span></li>
-          <li><a href="https://www.home.saxo/fr-ch/content/articles/macro/market-quick-take---oil-holds-firm-as-treasury-yields-hit-2007-highs---16-september-2026-16092026" target="_blank" rel="noopener">Oil holds firm as Treasury yields hit 2007 highs ahead of FOMC</a><span class="news-meta">Saxo · Sep 16</span></li>
-          <li><a href="https://coinpedia.org/news/fomc-meeting-today-fed-expected-to-hike-rates-25-bps-will-bitcoin-drop-again/" target="_blank" rel="noopener">FOMC today: markets price ~92% odds of 25 bp hike — BTC soft into decision</a><span class="news-meta">Coinpedia · Sep 16</span></li>
-          <li><a href="https://finance.yahoo.com/quote/CL%3DF/" target="_blank" rel="noopener">Oil overnight ~$103.58 after Tue settle $105.83 (Yahoo CL=F)</a><span class="news-meta">Yahoo CL=F · Sep 16</span></li>
-          <li><a href="https://www.coinbase.com/price/bitcoin" target="_blank" rel="noopener">Bitcoin ~$81,119 (Coinbase, −0.85% 24h) — soft Sunday morning after Fri rally.</a><span class="news-meta">Coinbase · Sep 20</span></li>
-        </ul>
-      </section>
-
-
-
-    </div>
-
     
 <section class="wx" id="weather" aria-label="Today's weather for Langley, BC">
       <div class="wx-icon" aria-hidden="true">☀️</div>
@@ -2387,43 +2334,6 @@ window.__JPF_BAKED__ = {"calendar.json": {"timezone": "America/Vancouver", "fetc
       <div>Maintained by your assistant · edit <code>data.json</code> · <code>weather.json</code> · <code>calendar.json</code></div>
     </footer>
   </div>
-
-    <div class="modal-backdrop" id="asset-modal" role="dialog" aria-modal="true" aria-labelledby="asset-modal-title" hidden>
-      <div class="modal modal-asset">
-        <div class="modal-head">
-          <div>
-            <h3 id="asset-modal-title">Asset</h3>
-            <p class="sub" id="asset-modal-sub">Detail</p>
-          </div>
-          <button type="button" class="modal-close" id="asset-modal-close" title="Close" aria-label="Close detail">&times;</button>
-        </div>
-        <div class="asset-price-row">
-          <div class="px-lg" id="asset-modal-px">—</div>
-          <span class="chg flat" id="asset-modal-chg">—</span>
-          <button type="button" class="btn-mini" id="asset-modal-refresh" title="Refresh live quote">Refresh</button>
-        </div>
-        <p class="asset-meta-line" id="asset-modal-meta"><span>Source</span> · —</p>
-        <dl class="chart-stats">
-          <div class="stat"><dt>Last</dt><dd id="asset-modal-last">—</dd></div>
-          <div class="stat"><dt>24h high</dt><dd id="asset-modal-hi">—</dd></div>
-          <div class="stat"><dt>24h low</dt><dd id="asset-modal-lo">—</dd></div>
-        </dl>
-        <div class="modal-tabs" role="tablist" aria-label="Chart type">
-          <button type="button" class="modal-tab is-active" role="tab" aria-selected="true" data-tab="spark" id="tab-spark">24h</button>
-          <button type="button" class="modal-tab" role="tab" aria-selected="false" data-tab="tv" id="tab-tv">Interactive</button>
-        </div>
-        <div class="chart-wrap" id="asset-chart-spark" role="tabpanel">
-          <div class="chart-msg">Loading…</div>
-        </div>
-        <div class="chart-wrap tv-wrap" id="asset-chart-tv" role="tabpanel" hidden>
-          <div class="chart-msg">TradingView loads when you open Interactive.</div>
-        </div>
-        <div class="chart-foot">
-          <span id="asset-modal-stamp">—</span>
-          <span id="asset-modal-links"></span>
-        </div>
-      </div>
-    </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2498,6 +2408,7 @@ window.__JPF_BAKED__ = {"calendar.json": {"timezone": "America/Vancouver", "fetc
   function emptyStore() {
     return {
       criticalTasks: normalizeCritical([]),
+      checks: [false, false, false, false, false, false],
       extraSaved: {},
       habitsVersion: HABITS_VERSION,
       habitWeekStart: habitWeek(),
@@ -2563,6 +2474,9 @@ window.__JPF_BAKED__ = {"calendar.json": {"timezone": "America/Vancouver", "fetc
         s.habitWeekStart = parsed.habitWeekStart || habitWeek();
         s.habitStartDate = parsed.habitStartDate || habitDate();
       }
+      store = s;
+      h75Load(parsed);
+      s.h75Dirty = !!s.h75Dirty;
       return s;
     } catch (e) {
       return emptyStore();
@@ -2614,6 +2528,8 @@ window.__JPF_BAKED__ = {"calendar.json": {"timezone": "America/Vancouver", "fetc
   }
 
   var store = loadStore();
+  if (store.h75Dirty) { persist(); store.h75Dirty = false; }
+  if (!Array.isArray(store.checks)) { store.checks = [false, false, false, false, false, false]; store.checksDate = h75Today(); store.streak = 0; store.lastCompletedDate = null; store.streakAsOf = store.checksDate; }
 
   function persist() {
     store.savedAt = new Date().toISOString();
@@ -2621,6 +2537,11 @@ window.__JPF_BAKED__ = {"calendar.json": {"timezone": "America/Vancouver", "fetc
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.assign({}, store.extraSaved || {}, {
         criticalTasks: store.criticalTasks,
+        checks: store.checks,
+        checksDate: store.checksDate,
+        streak: store.streak,
+        lastCompletedDate: store.lastCompletedDate,
+        streakAsOf: store.streakAsOf,
         habitsVersion: HABITS_VERSION,
         habitWeekStart: store.habitWeekStart,
         habitStartDate: store.habitStartDate,
@@ -2666,123 +2587,6 @@ window.__JPF_BAKED__ = {"calendar.json": {"timezone": "America/Vancouver", "fetc
     });
   }
 
-  function todayIndex() {
-    /* BC uses UTC-7 year-round. Sunday starts the habit week. */
-    return new Date(habitDate() + "T00:00:00Z").getUTCDay();
-  }
-
-  function uid(prefix) {
-    return prefix + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
-  }
-
-  function mergedTasks() {
-    var deleted = {};
-    store.deletedTaskIds.forEach(function (id) { deleted[id] = true; });
-    var list = [];
-    DEFAULTS.tasks.forEach(function (t) {
-      if (deleted[t.id]) return;
-      var o = store.taskOverrides[t.id] || {};
-      list.push({
-        id: t.id,
-        title: o.title != null ? o.title : t.title,
-        detail: o.detail != null ? o.detail : t.detail,
-        priority: o.priority != null ? o.priority : t.priority,
-        done: o.done != null ? !!o.done : !!t.done,
-        due: o.due != null ? o.due : (t.due || ""),
-        _source: "default"
-      });
-    });
-    store.addedTasks.forEach(function (t) {
-      if (!t || !t.id || deleted[t.id]) return;
-      list.push({
-        id: t.id,
-        title: t.title || "New to-do",
-        detail: t.detail || "",
-        priority: t.priority || "medium",
-        done: !!t.done,
-        due: t.due || "",
-        _source: "added"
-      });
-    });
-    return list;
-  }
-
-  function rollHabitWeek() {
-    var current = habitWeek();
-    if (store.habitWeekStart === current) return false;
-    Object.keys(store.habitOverrides || {}).forEach(function (id) {
-      if (store.habitOverrides[id]) store.habitOverrides[id].week = [false, false, false, false, false, false, false];
-    });
-    store.addedHabits.forEach(function (item) {
-      if (item) item.week = [false, false, false, false, false, false, false];
-    });
-    DEFAULTS.habits.forEach(function (item) {
-      item.week = [false, false, false, false, false, false, false];
-    });
-    store.habitWeekStart = current;
-    return true;
-  }
-
-  function mergedHabits() {
-    var deleted = {};
-    store.deletedHabitIds.forEach(function (id) { deleted[id] = true; });
-    var list = [];
-    DEFAULTS.habits.forEach(function (h) {
-      if (deleted[h.id]) return;
-      var o = store.habitOverrides[h.id] || {};
-      var week = Array.isArray(o.week) ? o.week.slice() : (h.week || []).slice();
-      while (week.length < 7) week.push(false);
-      list.push({
-        id: h.id,
-        label: o.label != null ? o.label : h.label,
-        target: o.target != null ? o.target : h.target,
-        week: week.slice(0, 7),
-        _source: "default"
-      });
-    });
-    store.addedHabits.forEach(function (h) {
-      if (!h || !h.id || deleted[h.id]) return;
-      var week = Array.isArray(h.week) ? h.week.slice() : [false, false, false, false, false, false, false];
-      while (week.length < 7) week.push(false);
-      list.push({
-        id: h.id,
-        label: h.label || "New habit",
-        target: h.target || "",
-        week: week.slice(0, 7),
-        _source: "added"
-      });
-    });
-    return list;
-  }
-
-  function setTaskField(id, field, value) {
-    var added = store.addedTasks.filter(function (t) { return t.id === id; })[0];
-    if (added) {
-      added[field] = value;
-    } else {
-      if (!store.taskOverrides[id]) store.taskOverrides[id] = {};
-      store.taskOverrides[id][field] = value;
-    }
-    persist();
-  }
-
-  function setHabitField(id, field, value) {
-    var added = store.addedHabits.filter(function (h) { return h.id === id; })[0];
-    if (added) {
-      added[field] = value;
-    } else {
-      if (!store.habitOverrides[id]) store.habitOverrides[id] = {};
-      store.habitOverrides[id][field] = value;
-    }
-    persist();
-  }
-
-  function priLabel(p) {
-    if (p === "high") return "High";
-    if (p === "low") return "Low";
-    return "Med";
-  }
-
   function escapeHtml(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;")
@@ -2793,6 +2597,226 @@ window.__JPF_BAKED__ = {"calendar.json": {"timezone": "America/Vancouver", "fetc
 
   var taskFilter = "open";
 
+  /* —— 75 Hard: single-day checklist + continuous-day streak (America/Vancouver) —— */
+  var H75_TASKS = [
+    { id: "75h-diet", label: "Follow diet (no cheats, no alcohol)" },
+    { id: "75h-workout-1", label: "Workout 1 · 45 min" },
+    { id: "75h-workout-2", label: "Workout 2 · 45 min (outdoors)" },
+    { id: "75h-water", label: "Drink 1 gallon (3.8 L) water" },
+    { id: "75h-read", label: "Read 10 pages nonfiction" },
+    { id: "75h-photo", label: "Take daily progress photo" }
+  ];
+
+  function h75Today() {
+    try {
+      return new Date().toLocaleDateString("en-CA", { timeZone: "America/Vancouver" });
+    } catch (e) {
+      return new Date(Date.now() - 7 * 3600000).toISOString().slice(0, 10);
+    }
+  }
+
+  function h75Shift(ymd, days) {
+    var d = new Date(ymd + "T00:00:00Z");
+    d.setUTCDate(d.getUTCDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function h75Bools(arr) {
+    return [0, 1, 2, 3, 4, 5].map(function (i) { return Array.isArray(arr) && arr[i] === true; });
+  }
+
+  function h75Int(n) {
+    n = parseInt(n, 10);
+    if (!isFinite(n)) return 0;
+    return Math.max(-1, n);
+  }
+
+  function h75IsDate(s) {
+    return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
+  }
+
+  /* Legacy weekly grid: carry today's checks from the old Sun–Sat rings, once. */
+  function h75LegacyChecks(parsed, today) {
+    var ti = new Date(today + "T00:00:00Z").getUTCDay();
+    var weekStart = h75Shift(today, -ti);
+    if (parsed.habitWeekStart && parsed.habitWeekStart !== weekStart) return h75Bools([]);
+    var ids = ["75h-diet", "75h-workout-1", "75h-workout-2", "75h-water", "75h-read", "75h-photo"];
+    return ids.map(function (id) {
+      var o = parsed.habitOverrides && parsed.habitOverrides[id];
+      var week = o && Array.isArray(o.week) ? o.week : null;
+      if (!week && Array.isArray(parsed.habits)) {
+        parsed.habits.forEach(function (h) { if (h && h.id === id && Array.isArray(h.week)) week = h.week; });
+      }
+      return !!(week && week[ti] === true);
+    });
+  }
+
+  function h75Load(parsed) {
+    var today = h75Today();
+    var hasNew = Array.isArray(parsed.checks) || parsed.streak != null || h75IsDate(parsed.checksDate);
+    store.checksDate = h75IsDate(parsed.checksDate) ? parsed.checksDate : null;
+    store.checks = hasNew ? h75Bools(parsed.checks) : h75LegacyChecks(parsed, today);
+    if (!store.checksDate) store.checksDate = today;
+    store.streak = h75Int(parsed.streak);
+    store.lastCompletedDate = h75IsDate(parsed.lastCompletedDate) ? parsed.lastCompletedDate : null;
+    store.streakAsOf = h75IsDate(parsed.streakAsOf) ? parsed.streakAsOf : store.checksDate;
+    h75Normalize();
+  }
+
+  /* Roll the stored state forward to today. Returns true if anything changed. */
+  function h75Normalize() {
+    var today = h75Today();
+    var changed = false;
+    if (store.checksDate !== today) {
+      store.checks = h75Bools([]);
+      store.checksDate = today;
+      changed = true;
+    }
+    if (store.streakAsOf !== today) {
+      var yesterday = h75Shift(today, -1);
+      var next;
+      if (store.lastCompletedDate === yesterday) {
+        next = store.streakAsOf === yesterday ? Math.max(0, store.streak) + 1 : 1;
+      } else if (store.lastCompletedDate === today) {
+        next = store.streak;
+      } else {
+        next = 0;
+      }
+      if (next !== store.streak) changed = true;
+      store.streak = next;
+      store.streakAsOf = today;
+      changed = true;
+    }
+    if (changed) store.h75Dirty = true;
+    return changed;
+  }
+
+  function h75DoneCount() {
+    return store.checks.filter(Boolean).length;
+  }
+
+  function h75TodayComplete() {
+    return h75DoneCount() === H75_TASKS.length;
+  }
+
+  function h75Displayed() {
+    return Math.max(0, store.streak + (h75TodayComplete() ? 1 : 0));
+  }
+
+  function h75SyncCompletion() {
+    var today = h75Today();
+    if (h75TodayComplete()) {
+      store.lastCompletedDate = today;
+    } else if (store.lastCompletedDate === today) {
+      store.lastCompletedDate = store.streak > 0 ? h75Shift(today, -1) : null;
+    }
+    if (!h75TodayComplete() && store.streak < 0) store.streak = 0;
+  }
+
+  function h75Save() {
+    var ok = persist();
+    var hint = document.getElementById("habits-save-hint");
+    if (hint && !ok) hint.textContent = "Could not save in this browser.";
+    return ok;
+  }
+
+  function renderHabits() {
+    var host = document.getElementById("habits-list");
+    if (!host) return;
+    if (h75Normalize()) persist();
+    h75SyncCompletion();
+    var done = h75DoneCount();
+    var shown = h75Displayed();
+    var total = H75_TASKS.length;
+    var dayEl = document.getElementById("h75-day");
+    var streakEl = document.getElementById("h75-streak");
+    if (dayEl) dayEl.textContent = "DAY " + shown + " / 75";
+    if (streakEl) streakEl.textContent = shown + (shown === 1 ? " CONTINUOUS DAY" : " CONTINUOUS DAYS");
+    var status = document.getElementById("habits-status");
+    if (status) {
+      status.textContent = "Today · " + done + "/" + total + (done === total ? " · DAY COMPLETE" : "");
+      status.classList.toggle("is-complete", done === total);
+    }
+    var bar = document.getElementById("h75-today-bar");
+    if (bar) bar.style.width = (done / total * 100) + "%";
+    var lbl = document.getElementById("h75-today-label");
+    if (lbl) lbl.textContent = done + "/" + total;
+    var dbar = document.getElementById("h75-days-bar");
+    if (dbar) dbar.style.width = Math.min(100, shown / 75 * 100) + "%";
+    var dlbl = document.getElementById("h75-days-label");
+    if (dlbl) dlbl.textContent = shown + "/75";
+    var card = document.getElementById("health");
+    if (card) card.classList.toggle("is-complete", done === total);
+    host.innerHTML = H75_TASKS.map(function (t, i) {
+      var on = !!store.checks[i];
+      return (
+        '<li class="h75-row' + (on ? " is-done" : "") + '">' +
+          '<label>' +
+            '<span class="h75-num">' + (i + 1) + '</span>' +
+            '<span class="h75-label">' + escapeHtml(t.label) + '</span>' +
+            '<input class="h75-check" type="checkbox" data-h75="' + i + '"' + (on ? " checked" : "") + ' aria-label="' + escapeHtml(t.label) + '">' +
+          '</label>' +
+        '</li>'
+      );
+    }).join("");
+  }
+
+  function h75Adjust(delta) {
+    h75Normalize();
+    var shown = Math.max(0, h75Displayed() + delta);
+    var bonus = h75TodayComplete() ? 1 : 0;
+    store.streak = Math.max(-1, shown - bonus);
+    if (store.streak < 0 && !bonus) store.streak = 0;
+    h75Save();
+    renderHabits();
+  }
+
+  function bindHabits() {
+    var host = document.getElementById("habits-list");
+    if (!host || host._bound) return;
+    host._bound = true;
+    host.addEventListener("change", function (e) {
+      var el = e.target;
+      if (!el || !el.classList || !el.classList.contains("h75-check")) return;
+      h75Normalize();
+      var i = Number(el.getAttribute("data-h75"));
+      store.checks[i] = !!el.checked;
+      h75SyncCompletion();
+      h75Save();
+      renderHabits();
+      var again = host.querySelector('[data-h75="' + i + '"]');
+      if (again && document.activeElement === document.body) { try { again.focus({ preventScroll: true }); } catch (err) {} }
+    });
+    var minus = document.getElementById("streak-minus");
+    var plus = document.getElementById("streak-plus");
+    var reset = document.getElementById("streak-reset");
+    if (minus) minus.addEventListener("click", function () { h75Adjust(-1); });
+    if (plus) plus.addEventListener("click", function () { h75Adjust(1); });
+    if (reset) {
+      reset.addEventListener("click", function () {
+        if (reset.getAttribute("data-armed") !== "1") {
+          reset.setAttribute("data-armed", "1");
+          reset.textContent = "Confirm reset";
+          clearTimeout(reset._t);
+          reset._t = setTimeout(function () {
+            reset.removeAttribute("data-armed");
+            reset.textContent = "Reset";
+          }, 4000);
+          return;
+        }
+        clearTimeout(reset._t);
+        reset.removeAttribute("data-armed");
+        reset.textContent = "Reset";
+        h75Normalize();
+        store.streak = h75TodayComplete() ? -1 : 0;
+        if (!h75TodayComplete()) store.lastCompletedDate = null;
+        h75Save();
+        renderHabits();
+      });
+    }
+  }
+
+
   function todayYmd() {
     try {
       return new Date().toLocaleDateString("en-CA", { timeZone: "America/Vancouver" });
@@ -2800,228 +2824,6 @@ window.__JPF_BAKED__ = {"calendar.json": {"timezone": "America/Vancouver", "fetc
       var d = new Date();
       return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     }
-  }
-
-  function dueClass(due, done) {
-    if (!due || done) return "";
-    var today = todayYmd();
-    if (due < today) return " overdue";
-    if (due === today) return " due-today";
-    return "";
-  }
-
-  function updateTodoTabs(tasks) {
-    var open = 0, done = 0;
-    tasks.forEach(function (t) { if (t.done) done += 1; else open += 1; });
-    var nOpen = document.getElementById("todo-n-open");
-    var nDone = document.getElementById("todo-n-done");
-    var nAll = document.getElementById("todo-n-all");
-    if (nOpen) nOpen.textContent = String(open);
-    if (nDone) nDone.textContent = String(done);
-    if (nAll) nAll.textContent = String(tasks.length);
-    document.querySelectorAll(".todo-tab").forEach(function (btn) {
-      var on = btn.getAttribute("data-filter") === taskFilter;
-      btn.classList.toggle("is-active", on);
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-  }
-
-  function renderTasks() {
-    var host = document.getElementById("tasks-list");
-    if (!host) return;
-    var tasks = mergedTasks();
-    updateTodoTabs(tasks);
-    var shown = tasks.filter(function (t) {
-      if (taskFilter === "open") return !t.done;
-      if (taskFilter === "done") return !!t.done;
-      return true;
-    });
-    if (!shown.length) {
-      var empty = "Nothing open — add one above.";
-      if (taskFilter === "done") empty = "No completed to-dos yet.";
-      else if (taskFilter === "all") empty = "No to-dos — add one above, or reset to defaults.";
-      else if (tasks.length) empty = "All caught up. Switch to Done or All to see the rest.";
-      host.innerHTML = '<p class="today-empty">' + empty + "</p>";
-      return;
-    }
-    host.innerHTML = shown.map(function (t) {
-      var due = t.due || "";
-      return (
-        '<article class="task' + (t.done ? " done" : "") + '" data-id="' + escapeHtml(t.id) + '">' +
-          '<button type="button" class="box" aria-label="' + (t.done ? "Mark incomplete" : "Mark complete") + '" data-act="toggle"></button>' +
-          '<div>' +
-            '<input class="task-title" type="text" value="' + escapeHtml(t.title) + '" data-act="title" aria-label="To-do title">' +
-            '<div class="task-meta">' +
-              '<input class="todo-due' + dueClass(due, t.done) + '" type="date" value="' + escapeHtml(due) + '" data-act="due" aria-label="Due date" title="Due date">' +
-              '<select class="pri-sel" data-act="priority" aria-label="Priority">' +
-                '<option value="high"' + (t.priority === "high" ? " selected" : "") + '>High</option>' +
-                '<option value="medium"' + (t.priority === "medium" ? " selected" : "") + '>Med</option>' +
-                '<option value="low"' + (t.priority === "low" ? " selected" : "") + '>Low</option>' +
-              '</select>' +
-              (t.detail ? '<p class="task-detail">' + escapeHtml(t.detail) + '</p>' : '') +
-            '</div>' +
-          '</div>' +
-          '<button type="button" class="icon-btn task-del" data-act="delete" title="Delete" aria-label="Delete to-do">×</button>' +
-        '</article>'
-      );
-    }).join("");
-  }
-
-  function renderHabits() {
-    var host = document.getElementById("habits-list");
-    if (!host) return;
-    if (rollHabitWeek()) persist();
-    var habits = mergedHabits();
-    var ti = todayIndex();
-    var required = habits.filter(function (item) { return item.id.indexOf("75h-") === 0; });
-    var done = required.filter(function (item) { return !!item.week[ti]; }).length;
-    var today = habitDate();
-    var elapsed = Math.round((Date.parse(today + "T00:00:00Z") - Date.parse(store.habitStartDate + "T00:00:00Z")) / 86400000);
-    var day = Math.max(1, elapsed + 1);
-    var status = document.getElementById("habits-status");
-    if (status) {
-      status.textContent = (day <= 75 ? "Day " + day + " of 75" : "75-day period ended") +
-        " · Today " + done + "/" + required.length +
-        ". Tap today’s ring to mark done." +
-        (required.length && done === required.length ? " Day complete." : "");
-    }
-    if (!habits.length) {
-      host.innerHTML = '<p class="today-empty">No habits — add one below, or reset to defaults.</p>';
-      return;
-    }
-    host.innerHTML = habits.map(function (h) {
-      var dots = WEEK_DAYS.map(function (lab, i) {
-        var filled = !!h.week[i];
-        var isToday = i === ti;
-        var cls = "ring" + (filled ? " filled" : "") + (isToday ? " today" : "");
-        var tag = isToday ? "button" : "div";
-        var extra = isToday
-          ? ' type="button" data-act="toggle-today" aria-pressed="' + (filled ? "true" : "false") + '" aria-label="Toggle ' + escapeHtml(h.label) + ' for today"'
-          : ' aria-hidden="true"';
-        return (
-          '<div class="dotcell' + (isToday ? " today" : "") + '">' +
-            '<div class="lab">' + lab + '</div>' +
-            '<' + tag + ' class="' + cls + '"' + extra + '></' + tag + '>' +
-          '</div>'
-        );
-      }).join("");
-      return (
-        '<div class="habit" data-id="' + escapeHtml(h.id) + '">' +
-          '<div class="habit-labels">' +
-            '<input class="habit-label" type="text" value="' + escapeHtml(h.label) + '" data-act="label" aria-label="Habit name">' +
-            '<input class="habit-target" type="text" value="' + escapeHtml(h.target) + '" data-act="target" aria-label="Habit target">' +
-          '</div>' +
-          '<button type="button" class="icon-btn" data-act="delete" title="Remove habit" aria-label="Remove habit">×</button>' +
-          '<div class="dots" aria-label="' + escapeHtml(h.label) + ' this week">' + dots + '</div>' +
-        '</div>'
-      );
-    }).join("");
-  }
-
-  function bindTasks() {
-    var host = document.getElementById("tasks-list");
-    if (!host || host._bound) return;
-    host._bound = true;
-    host.addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-act]");
-      if (!btn || !host.contains(btn)) return;
-      var row = btn.closest(".task");
-      if (!row) return;
-      var id = row.getAttribute("data-id");
-      var act = btn.getAttribute("data-act");
-      if (act === "toggle") {
-        var tasks = mergedTasks();
-        var cur = tasks.filter(function (t) { return t.id === id; })[0];
-        setTaskField(id, "done", !(cur && cur.done));
-        renderTasks();
-      } else if (act === "delete") {
-        e.preventDefault();
-        e.stopPropagation();
-        var title = "";
-        try {
-          var titleEl = row.querySelector(".task-title");
-          title = titleEl ? titleEl.value : "";
-        } catch (err) {}
-        var addedIdx = -1;
-        store.addedTasks.forEach(function (t, i) { if (t.id === id) addedIdx = i; });
-        if (addedIdx >= 0) {
-          store.addedTasks.splice(addedIdx, 1);
-        } else {
-          if (store.deletedTaskIds.indexOf(id) < 0) store.deletedTaskIds.push(id);
-          if (store.taskOverrides[id]) delete store.taskOverrides[id];
-        }
-        persist();
-        renderTasks();
-        showToast(title ? ("Deleted: " + title) : "To-do deleted");
-      }
-    });
-    host.addEventListener("change", function (e) {
-      var el = e.target;
-      if (!el || !el.getAttribute) return;
-      var row = el.closest(".task");
-      if (!row) return;
-      var id = row.getAttribute("data-id");
-      var act = el.getAttribute("data-act");
-      if (act === "priority") {
-        setTaskField(id, "priority", el.value);
-      } else if (act === "due") {
-        setTaskField(id, "due", el.value || "");
-        el.className = "todo-due" + dueClass(el.value || "", row.classList.contains("done"));
-      }
-    });
-    host.addEventListener("input", function (e) {
-      var el = e.target;
-      if (!el || el.getAttribute("data-act") !== "title") return;
-      var row = el.closest(".task");
-      if (!row) return;
-      setTaskField(row.getAttribute("data-id"), "title", el.value);
-    });
-  }
-
-  function bindHabits() {
-    var host = document.getElementById("habits-list");
-    if (!host || host._bound) return;
-    host._bound = true;
-    host.addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-act]");
-      if (!btn || !host.contains(btn)) return;
-      var row = btn.closest(".habit");
-      if (!row) return;
-      var id = row.getAttribute("data-id");
-      var act = btn.getAttribute("data-act");
-      if (act === "toggle-today") {
-        if (rollHabitWeek()) persist();
-        var habits = mergedHabits();
-        var cur = habits.filter(function (h) { return h.id === id; })[0];
-        if (!cur) return;
-        var week = cur.week.slice();
-        var ti = todayIndex();
-        week[ti] = !week[ti];
-        setHabitField(id, "week", week);
-        renderHabits();
-      } else if (act === "delete") {
-        if (!window.confirm("Remove this habit?")) return;
-        var addedIdx = -1;
-        store.addedHabits.forEach(function (h, i) { if (h.id === id) addedIdx = i; });
-        if (addedIdx >= 0) {
-          store.addedHabits.splice(addedIdx, 1);
-        } else if (store.deletedHabitIds.indexOf(id) < 0) {
-          store.deletedHabitIds.push(id);
-          delete store.habitOverrides[id];
-        }
-        persist();
-        renderHabits();
-      }
-    });
-    host.addEventListener("input", function (e) {
-      var el = e.target;
-      if (!el || !el.getAttribute) return;
-      var act = el.getAttribute("data-act");
-      if (act !== "label" && act !== "target") return;
-      var row = el.closest(".habit");
-      if (!row) return;
-      setHabitField(row.getAttribute("data-id"), act, el.value);
-    });
   }
 
   function showToast(msg) {
@@ -3073,6 +2875,12 @@ window.__JPF_BAKED__ = {"calendar.json": {"timezone": "America/Vancouver", "fetc
     var badge = document.getElementById("critical-score");
     badge.textContent = count + "/5" + (count === 5 ? " · WIN THE DAY" : "");
     badge.classList.toggle("is-win", count === 5);
+    var bar = document.getElementById("critical-bar");
+    if (bar) bar.style.width = (count / 5 * 100) + "%";
+    var lbl = document.getElementById("critical-bar-label");
+    if (lbl) lbl.textContent = count + "/5";
+    var card = document.getElementById("operator");
+    if (card) card.classList.toggle("is-win", count === 5);
   }
 
   function saveCritical() {
@@ -3115,168 +2923,19 @@ window.__JPF_BAKED__ = {"calendar.json": {"timezone": "America/Vancouver", "fetc
   /* —— Wire controls —— */
   function initEditable() {
     initCritical();
-    renderTasks();
     renderHabits();
-    try {
-      if (!localStorage.getItem(STORAGE_KEY)) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          taskOverrides: {}, habitOverrides: {}, addedTasks: [], addedHabits: [],
-          deletedTaskIds: [], deletedHabitIds: [], savedAt: null, refreshRequestedAt: null,
-          habitsVersion: HABITS_VERSION, habitWeekStart: store.habitWeekStart,
-          habitStartDate: store.habitStartDate
-        }));
-      }
-    } catch (e) {}
-    var renderedHabitDay = habitDate();
-    function checkHabitDay() {
-      if (habitDate() === renderedHabitDay) return;
-      var host = document.getElementById("habits-list");
-      if (host && host.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
-      renderedHabitDay = habitDate();
-      renderHabits();
-    }
-    setInterval(checkHabitDay, 30000);
-    document.addEventListener("visibilitychange", function () {
-      if (!document.hidden) checkHabitDay();
-    });
-    bindTasks();
     bindHabits();
     updateSaveHints();
-
-    function addTodoFromQuick() {
-      var titleEl = document.getElementById("todo-quick-title");
-      var dueEl = document.getElementById("todo-quick-due");
-      var title = titleEl && titleEl.value ? titleEl.value.trim() : "";
-      if (!title) {
-        if (titleEl) titleEl.focus();
-        return;
-      }
-      var due = dueEl && dueEl.value ? dueEl.value : "";
-      try {
-        store.addedTasks.push({
-          id: uid("task"),
-          title: title,
-          detail: "",
-          priority: "medium",
-          done: false,
-          due: due
-        });
-        if (titleEl) titleEl.value = "";
-        if (dueEl) dueEl.value = "";
-        taskFilter = "open";
-        var saved = true;
-        try {
-          saved = persist() !== false;
-        } catch (pe) {
-          saved = false;
-        }
-        try {
-          renderTasks();
-        } catch (re) {
-          /* still report add outcome */
-        }
-        if (!saved) {
-          showToast("Couldn't save to this browser — item added for this session only.");
-        } else {
-          showToast("Added: " + title);
-        }
-        if (titleEl) titleEl.focus();
-      } catch (err) {
-        var msg = (err && err.message) ? err.message : String(err || "unknown error");
-        showToast("Couldn't add to-do: " + msg);
-        try { renderTasks(); } catch (e2) {}
-      }
+    var renderedDay = h75Today();
+    function checkDay() {
+      if (h75Today() === renderedDay) return;
+      renderedDay = h75Today();
+      renderHabits();
     }
-
-    var quickForm = document.getElementById("todo-quickadd");
-    if (quickForm) {
-      quickForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        addTodoFromQuick();
-      }, false);
-    }
-    var addTaskBtn = document.getElementById("add-task");
-    if (addTaskBtn) {
-      addTaskBtn.addEventListener("click", function (e) {
-        e.preventDefault();
-        addTodoFromQuick();
-      }, false);
-    }
-    var quickTitle = document.getElementById("todo-quick-title");
-    if (quickTitle) {
-      quickTitle.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          addTodoFromQuick();
-        }
-      }, false);
-    }
-
-    document.querySelectorAll(".todo-tab").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var f = btn.getAttribute("data-filter");
-        if (!f || f === taskFilter) return;
-        taskFilter = f;
-        renderTasks();
-      });
+    setInterval(checkDay, 30000);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) checkDay();
     });
-
-    var addHabit = document.getElementById("add-habit");
-    if (addHabit) {
-      addHabit.addEventListener("click", function () {
-        store.addedHabits.push({
-          id: uid("habit"),
-          label: "New habit",
-          target: "",
-          week: [false, false, false, false, false, false, false]
-        });
-        persist();
-        renderHabits();
-        var inputs = document.querySelectorAll("#habits-list .habit-label");
-        var last = inputs[inputs.length - 1];
-        if (last) { last.focus(); last.select(); }
-      });
-    }
-
-
-    var clearTodos = document.getElementById("clear-todos");
-    if (clearTodos) {
-      clearTodos.addEventListener("click", function () {
-        var all = mergedTasks();
-        if (!all.length) { showToast("No to-dos to clear"); return; }
-        all.forEach(function (task) {
-          var addedIdx = -1;
-          store.addedTasks.forEach(function (t, i) { if (t.id === task.id) addedIdx = i; });
-          if (addedIdx >= 0) store.addedTasks.splice(addedIdx, 1);
-          else if (store.deletedTaskIds.indexOf(task.id) < 0) store.deletedTaskIds.push(task.id);
-          if (store.taskOverrides[task.id]) delete store.taskOverrides[task.id];
-        });
-        // Also wipe any remaining added
-        store.addedTasks = [];
-        persist();
-        renderTasks();
-        showToast("All to-dos cleared");
-      });
-    }
-
-    var resetBtn = document.getElementById("reset-local");
-    if (resetBtn) {
-      resetBtn.addEventListener("click", function () {
-        if (!window.confirm("Reset to-dos and habits to the page defaults? This clears your browser-local edits.")) return;
-        var savedCritical = clone(store.criticalTasks);
-        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-        store = emptyStore();
-        store.criticalTasks = savedCritical;
-        if (savedCritical.some(function (item) { return item.text || item.done; })) persist();
-        taskFilter = "open";
-        renderTasks();
-        renderHabits();
-        updateSaveHints();
-        var hints = document.querySelectorAll(".save-hint");
-        hints.forEach(function (h) { h.textContent = "Defaults restored"; });
-        showToast("Local to-dos & habits cleared — defaults restored.");
-      });
-    }
 
     var reloadBtn = document.getElementById("btn-reload");
     if (reloadBtn) {
@@ -3517,1054 +3176,7 @@ window.__JPF_BAKED__ = {"calendar.json": {"timezone": "America/Vancouver", "fetc
 
 
 
-  /* —— Shared AssetDetail — live quotes + 24h SVG / TradingView. Does not touch localStorage. —— */
-  var ASSETS = {
-    xau: {
-      id: "xau", name: "Spot gold", ticker: "XAU", kind: "macro", unit: "USD/oz",
-      format: "usd", digits: 2,
-      tvSymbol: "OANDA:XAUUSD",
-      yahooSymbol: "GC=F",
-      links: {
-        yahoo: "https://finance.yahoo.com/quote/GC=F/",
-        tv: "https://www.tradingview.com/symbols/XAUUSD/",
-        gecko: null
-      },
-      quote: { type: "gold-api", symbol: "XAU" },
-      snapshot: {"price": 4347.3, "changePct": null, "changeDisplay": "live on load", "high24h": null, "low24h": null, "source": "gold-api.com", "asOfLabel": "Tue Sep 22, 2026 · 9:51 PM PT", "note": "Live ~$4,347/oz via gold-api.com."}
-    },
-    wti: {
-      id: "wti", name: "Spot oil WTI", ticker: "CL · WTI", kind: "macro", unit: "USD/bbl",
-      format: "usd", digits: 2,
-      tvSymbol: "TVC:USOIL",
-      yahooSymbol: "CL=F",
-      links: {
-        yahoo: "https://finance.yahoo.com/quote/CL=F/",
-        tv: "https://www.tradingview.com/symbols/TVC-USOIL/",
-        gecko: null
-      },
-      quote: { type: "cnbc", symbol: "@CL.1" },
-      snapshot: {"price": 88.98, "changePct": -1.7, "changeDisplay": "-1.70% vs prior close", "high24h": null, "low24h": null, "source": "CNBC @CL.1", "asOfLabel": "Tue Sep 22, 2026 · 9:51 PM PT", "note": "Live ~$88.98 (-1.70% vs prior close)."}
-    },
-    btc: {
-      id: "btc", name: "Spot Bitcoin", ticker: "BTC", kind: "crypto", unit: "USD",
-      format: "usd", digits: 0,
-      tvSymbol: "COINBASE:BTCUSD",
-      geckoId: "bitcoin", geckoSlug: "bitcoin",
-      coinbaseProduct: "BTC-USD",
-      links: {
-        yahoo: "https://finance.yahoo.com/quote/BTC-USD/",
-        tv: "https://www.tradingview.com/symbols/BTCUSD/",
-        gecko: "https://www.coingecko.com/en/coins/bitcoin"
-      },
-      snapshot: {"price": 87137, "changePct": 1.99, "changeDisplay": "+1.99% 24h", "high24h": 87283, "low24h": 85059, "source": "Coinbase", "asOfLabel": "Tue Sep 22, 2026 · 9:51 PM PT", "note": "~$87,137; Coinbase live.", "marketCap": null, "ath": 126173}
-    },
-    spx: {
-      id: "spx", name: "S&P 500", ticker: "SPX", kind: "macro", unit: "index",
-      format: "index", digits: 2,
-      tvSymbol: "TVC:SPX",
-      yahooSymbol: "^GSPC",
-      links: {
-        yahoo: "https://finance.yahoo.com/quote/%5EGSPC/",
-        tv: "https://www.tradingview.com/symbols/TVC-SPX/",
-        gecko: null
-      },
-      quote: { type: "cnbc", symbol: ".SPX" },
-      snapshot: {"price": 7764.64, "changePct": 0.0, "changeDisplay": "+0.00%", "high24h": null, "low24h": null, "source": "CNBC .SPX", "asOfLabel": "Tue Sep 22, 2026 · 9:51 PM PT", "note": "Session ~7,764.64."}
-    },
-    us10y: {
-      id: "us10y", name: "US 10-year", ticker: "US10Y", kind: "macro", unit: "yield",
-      format: "yield", digits: 3,
-      tvSymbol: "TVC:US10Y",
-      yahooSymbol: "^TNX",
-      links: {
-        yahoo: "https://finance.yahoo.com/quote/%5ETNX/",
-        tv: "https://www.tradingview.com/symbols/TVC-US10Y/",
-        gecko: null
-      },
-      quote: { type: "cnbc", symbol: "US10Y" },
-      snapshot: {"price": 5.184, "changePct": 0.43, "changeDisplay": "+0.022 pts vs Fri", "high24h": null, "low24h": null, "source": "Yahoo ^TNX", "asOfLabel": "Sat Sep 26, 2026 · 5:10 AM PT", "note": "Fri close ~5.184% (+0.022 pts vs Thu). Live via CNBC US10Y (CORS) with Yahoo ^TNX fallback."}
-    },
-    eth: {
-      id: "eth", name: "Ethereum", ticker: "ETH", kind: "crypto", unit: "USD",
-      format: "usd", digits: 2,
-      tvSymbol: "COINBASE:ETHUSD",
-      geckoId: "ethereum", geckoSlug: "ethereum",
-      coinbaseProduct: "ETH-USD",
-      links: {
-        yahoo: "https://finance.yahoo.com/quote/ETH-USD/",
-        tv: "https://www.tradingview.com/symbols/ETHUSD/",
-        gecko: "https://www.coingecko.com/en/coins/ethereum"
-      },
-      snapshot: {"price": 2402.76, "changePct": -2.79, "changeDisplay": "−2.8% 24h · −3.8% 7d", "change24h": -2.79, "change7d": -3.76, "high24h": null, "low24h": null, "source": "Coinbase", "asOfLabel": "Wed Sep 16, 2026 · 3:55 AM PT"}
-    },
-    sol: {
-      id: "sol", name: "Solana", ticker: "SOL", kind: "crypto", unit: "USD",
-      format: "usd", digits: 2,
-      tvSymbol: "BINANCE:SOLUSDT",
-      geckoId: "solana", geckoSlug: "solana",
-      coinbaseProduct: "SOL-USD",
-      links: {
-        yahoo: "https://finance.yahoo.com/quote/SOL-USD/",
-        tv: "https://www.tradingview.com/symbols/SOLUSDT/",
-        gecko: "https://www.coingecko.com/en/coins/solana"
-      },
-      snapshot: {"price": 97.2, "changePct": -3.32, "changeDisplay": "−3.3% 24h · −6.7% 7d", "change24h": -3.32, "change7d": -6.67, "high24h": null, "low24h": null, "source": "Coinbase", "asOfLabel": "Wed Sep 16, 2026 · 3:55 AM PT"}
-    },
-    usdc: {
-      id: "usdc", name: "USD Coin", ticker: "USDC", kind: "crypto", unit: "USD",
-      format: "usd", digits: 4,
-      tvSymbol: "CRYPTO:USDCUSD",
-      geckoId: "usd-coin", geckoSlug: "usd-coin",
-      coinbaseProduct: null,
-      links: {
-        yahoo: "https://finance.yahoo.com/quote/USDC-USD/",
-        tv: "https://www.tradingview.com/symbols/USDCUSD/",
-        gecko: "https://www.coingecko.com/en/coins/usd-coin"
-      },
-      snapshot: {"price": 1.0, "changePct": 0.0, "changeDisplay": "0.0% 24h · 0.0% 7d", "change24h": 0.0, "change7d": 0.0, "high24h": null, "low24h": null, "source": "Coinbase", "asOfLabel": "Wed Sep 16, 2026 · 3:55 AM PT"}
-    },
-    fet: {
-      id: "fet", name: "ASI Alliance (Fetch.ai)", ticker: "FET", kind: "crypto", unit: "USD",
-      format: "usd", digits: 4,
-      tvSymbol: "BINANCE:FETUSDT",
-      geckoId: "fetch-ai", geckoSlug: "fetch-ai",
-      geckoIdAlt: "artificial-superintelligence-alliance",
-      coinbaseProduct: "FET-USD",
-      links: {
-        yahoo: "https://finance.yahoo.com/quote/FET-USD/",
-        tv: "https://www.tradingview.com/symbols/FETUSDT/",
-        gecko: "https://www.coingecko.com/en/coins/artificial-superintelligence-alliance"
-      },
-      snapshot: {"price": 0.1508, "changePct": -4.56, "changeDisplay": "−4.6% 24h · −11.1% 7d", "change24h": -4.56, "change7d": -11.08, "high24h": null, "low24h": null, "source": "Coinbase", "asOfLabel": "Wed Sep 16, 2026 · 3:55 AM PT"}
-    },
-    near: {
-      id: "near", name: "NEAR Protocol", ticker: "NEAR", kind: "crypto", unit: "USD",
-      format: "usd", digits: 2,
-      tvSymbol: "BINANCE:NEARUSDT",
-      geckoId: "near", geckoSlug: "near",
-      coinbaseProduct: "NEAR-USD",
-      links: {
-        yahoo: "https://finance.yahoo.com/quote/NEAR-USD/",
-        tv: "https://www.tradingview.com/symbols/NEARUSDT/",
-        gecko: "https://www.coingecko.com/en/coins/near"
-      },
-      snapshot: {"price": 2.438, "changePct": 2.54, "changeDisplay": "2.5% 24h · −5.5% 7d", "change24h": 2.54, "change7d": -5.49, "high24h": null, "low24h": null, "source": "Coinbase", "asOfLabel": "Wed Sep 16, 2026 · 3:55 AM PT"}
-    }
-  };
 
-  var assetLive = {};
-  Object.keys(ASSETS).forEach(function (id) {
-    var s = ASSETS[id].snapshot || {};
-    assetLive[id] = {
-      price: s.price != null ? s.price : null,
-      changePct: s.changePct != null ? s.changePct : null,
-      change7d: s.change7d != null ? s.change7d : null,
-      changeDisplay: s.changeDisplay || null,
-      high24h: s.high24h != null ? s.high24h : null,
-      low24h: s.low24h != null ? s.low24h : null,
-      marketCap: s.marketCap != null ? s.marketCap : null,
-      ath: s.ath != null ? s.ath : null,
-      source: s.source || null,
-      asOfLabel: s.asOfLabel || null,
-      note: s.note || null,
-      live: false,
-      refreshing: false,
-      chartLoading: false
-    };
-  });
-
-  /* Back-compat alias used by BTC tile helpers */
-  var btcState = assetLive.btc;
-
-  var modalState = {
-    assetId: null,
-    tab: "spark",
-    open: false
-  };
-
-  function fmtUsd(n, digits) {
-    if (n == null || !isFinite(n)) return "—";
-    var d = digits != null ? digits : (Math.abs(n) >= 1000 ? 0 : 2);
-    try {
-      return "$" + Number(n).toLocaleString("en-US", {
-        minimumFractionDigits: d,
-        maximumFractionDigits: d
-      });
-    } catch (e) {
-      return "$" + Number(n).toFixed(d);
-    }
-  }
-
-  function fmtPct(n, digits) {
-    if (n == null || !isFinite(n)) return "—";
-    var d = digits != null ? digits : 2;
-    var abs = Math.abs(n).toFixed(d);
-    var sign = n > 0 ? "+" : (n < 0 ? "−" : "");
-    return sign + abs + "%";
-  }
-
-  function fmtMcap(n) {
-    if (n == null || !isFinite(n)) return "—";
-    if (n >= 1e12) return "$" + (n / 1e12).toFixed(2) + "T";
-    if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
-    return fmtUsd(n, 0);
-  }
-
-  function chgClass(n) {
-    if (n == null || !isFinite(n) || n === 0) return "flat";
-    return n > 0 ? "up" : "down";
-  }
-
-  function nowPtLabel() {
-    return new Date().toLocaleString("en-US", {
-      timeZone: "America/Vancouver",
-      weekday: "short", month: "short", day: "numeric",
-      hour: "numeric", minute: "2-digit"
-    }) + " PT";
-  }
-
-  function formatAssetPrice(asset, price) {
-    if (price == null || !isFinite(price)) return "—";
-    if (asset.format === "yield") {
-      return Number(price).toFixed(asset.digits != null ? asset.digits : 3) + "%";
-    }
-    if (asset.format === "index") {
-      try {
-        return Number(price).toLocaleString("en-US", {
-          minimumFractionDigits: asset.digits != null ? asset.digits : 2,
-          maximumFractionDigits: asset.digits != null ? asset.digits : 2
-        });
-      } catch (e) {
-        return Number(price).toFixed(2);
-      }
-    }
-    return fmtUsd(price, asset.digits);
-  }
-
-  function changeTextFor(asset, live) {
-    if (live.changeDisplay && !live.live) return live.changeDisplay;
-    if (live.changePct == null || !isFinite(live.changePct)) return "—";
-    var t = fmtPct(live.changePct);
-    if (asset.kind === "crypto") {
-      t += " 24h";
-      if (live.change7d != null && isFinite(live.change7d)) t += " · " + fmtPct(live.change7d, 1) + " 7d";
-    }
-    return t;
-  }
-
-  function externalLinksHtml(asset) {
-    var parts = [];
-    if (asset.links && asset.links.gecko) {
-      parts.push('<a href="' + asset.links.gecko + '" target="_blank" rel="noopener noreferrer">CoinGecko</a>');
-    }
-    if (asset.links && asset.links.tv) {
-      parts.push('<a href="' + asset.links.tv + '" target="_blank" rel="noopener noreferrer">TradingView</a>');
-    }
-    if (asset.links && asset.links.yahoo) {
-      parts.push('<a href="' + asset.links.yahoo + '" target="_blank" rel="noopener noreferrer">Yahoo</a>');
-    }
-    return parts.join(" · ");
-  }
-
-  function fetchJson(url) {
-    return fetch(url, { cache: "no-store" }).then(function (r) {
-      if (r.status === 429) {
-        var e = new Error("rate-limit");
-        e.status = 429;
-        throw e;
-      }
-      if (!r.ok) {
-        var e2 = new Error("http-" + r.status);
-        e2.status = r.status;
-        throw e2;
-      }
-      return r.json();
-    });
-  }
-
-  function setBtcButtonsBusy(busy) {
-    [
-      { id: "btn-btc-refresh", idle: "Refresh BTC" },
-      { id: "btn-btc-refresh-card", idle: "Refresh BTC" },
-      { id: "btn-btc-hero-refresh", idle: "Refresh" }
-    ].forEach(function (item) {
-      var b = document.getElementById(item.id);
-      if (!b) return;
-      b.disabled = !!busy;
-      if (busy) b.classList.add("busy");
-      else b.classList.remove("busy");
-      b.textContent = busy ? "Refreshing…" : item.idle;
-    });
-  }
-
-  function setBtcLiveStamp(text, fresh) {
-    ["btc-live-stamp", "btc-live-stamp-card", "btc-hero-stamp"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (!el) return;
-      el.textContent = text || "";
-      if (fresh) el.classList.add("fresh");
-      else el.classList.remove("fresh");
-    });
-  }
-
-  function applyAssetToSpotDom(id) {
-    var asset = ASSETS[id];
-    var live = assetLive[id];
-    if (!asset || !live) return;
-    var px = formatAssetPrice(asset, live.price);
-    var chgText = changeTextFor(asset, live);
-    var spotPx = document.getElementById(id + "-spot-px");
-    if (spotPx) spotPx.textContent = px;
-    var spotChg = document.getElementById(id + "-spot-chg");
-    if (spotChg) {
-      spotChg.textContent = chgText;
-      spotChg.className = "chg " + chgClass(live.changePct);
-    }
-    var meta = document.getElementById(id + "-spot-meta");
-    if (meta && live.asOfLabel) {
-      var note = live.note || (live.live ? "Live client refresh" : "Baked snapshot");
-      meta.innerHTML = "<span>" + (live.source || (live.live ? "Live" : "Snapshot")) + "</span> · " + live.asOfLabel + "<br>" + note;
-    }
-    /* Watchlist cells */
-    var wlPx = document.getElementById(id + "-wl-px");
-    if (wlPx) wlPx.textContent = px;
-    var wl24 = document.getElementById(id + "-wl-chg24");
-    if (wl24) {
-      wl24.textContent = fmtPct(live.changePct);
-      wl24.className = "chg " + chgClass(live.changePct);
-    }
-    var wl7 = document.getElementById(id + "-wl-chg7");
-    if (wl7 && live.change7d != null) {
-      wl7.textContent = fmtPct(live.change7d, 1);
-      wl7.className = "chg " + chgClass(live.change7d);
-    }
-    /* BTC investment stats + hero widget */
-    if (id === "btc") {
-      var statPx = document.getElementById("btc-stat-px");
-      if (statPx) statPx.textContent = px;
-      var statRange = document.getElementById("btc-stat-range");
-      if (statRange && live.low24h != null && live.high24h != null) {
-        statRange.textContent = fmtUsd(live.low24h, 0) + " – " + fmtUsd(live.high24h, 0);
-      }
-      var statMcap = document.getElementById("btc-stat-mcap");
-      if (statMcap && live.marketCap != null) statMcap.textContent = fmtMcap(live.marketCap);
-      updateBtcHeroWidget();
-    }
-  }
-
-  function updateBtcHeroWidget() {
-    var live = assetLive.btc;
-    var asset = ASSETS.btc;
-    if (!live || !asset) return;
-    var heroPx = document.getElementById("btc-hero-px");
-    if (heroPx && live.price != null) heroPx.textContent = formatAssetPrice(asset, live.price);
-    var heroChg = document.getElementById("btc-hero-chg");
-    if (heroChg) {
-      var pct = live.changePct;
-      heroChg.textContent = pct == null || !isFinite(pct) ? "—" : (fmtPct(pct) + " 24h");
-      heroChg.className = "chg btc-hero-chg " + chgClass(pct);
-    }
-    var heroStamp = document.getElementById("btc-hero-stamp");
-    if (heroStamp) {
-      var src = live.source || "Snapshot";
-      var asOf = live.asOfLabel || "";
-      heroStamp.textContent = asOf ? (src + " · " + asOf) : src;
-      if (live.live) heroStamp.classList.add("fresh");
-      else heroStamp.classList.remove("fresh");
-    }
-  }
-
-  function applyModalQuote(id) {
-    var asset = ASSETS[id];
-    var live = assetLive[id];
-    if (!asset || !live) return;
-    var px = formatAssetPrice(asset, live.price);
-    var elPx = document.getElementById("asset-modal-px");
-    var elLast = document.getElementById("asset-modal-last");
-    var elChg = document.getElementById("asset-modal-chg");
-    var elHi = document.getElementById("asset-modal-hi");
-    var elLo = document.getElementById("asset-modal-lo");
-    var elMeta = document.getElementById("asset-modal-meta");
-    if (elPx) elPx.textContent = px;
-    if (elLast) elLast.textContent = px;
-    if (elChg) {
-      elChg.textContent = changeTextFor(asset, live);
-      elChg.className = "chg " + chgClass(live.changePct);
-    }
-    if (elHi) elHi.textContent = live.high24h != null ? formatAssetPrice(asset, live.high24h) : "—";
-    if (elLo) elLo.textContent = live.low24h != null ? formatAssetPrice(asset, live.low24h) : "—";
-    if (elMeta) {
-      var src = live.source || "Snapshot";
-      var asOf = live.asOfLabel || "—";
-      var note = live.note ? " · " + live.note : "";
-      elMeta.innerHTML = "<span>" + src + "</span> · " + asOf + note;
-    }
-    var links = document.getElementById("asset-modal-links");
-    if (links) links.innerHTML = externalLinksHtml(asset);
-  }
-
-  function applyBtcToDom() {
-    applyAssetToSpotDom("btc");
-    if (modalState.open && modalState.assetId === "btc") applyModalQuote("btc");
-  }
-
-  /* —— Quote fetchers —— */
-  function applyGeckoMarketsRow(id, row) {
-    var live = assetLive[id];
-    if (!row || row.current_price == null) throw new Error("empty");
-    live.price = Number(row.current_price);
-    if (row.price_change_percentage_24h != null) live.changePct = Number(row.price_change_percentage_24h);
-    if (row.price_change_percentage_7d_in_currency != null) live.change7d = Number(row.price_change_percentage_7d_in_currency);
-    if (row.high_24h != null) live.high24h = Number(row.high_24h);
-    if (row.low_24h != null) live.low24h = Number(row.low_24h);
-    if (row.market_cap != null) live.marketCap = Number(row.market_cap);
-    if (row.ath != null) live.ath = Number(row.ath);
-    live.source = "CoinGecko live";
-    live.live = true;
-    live.changeDisplay = null;
-  }
-
-  function applyCoinbaseFallback(id, ticker, stats) {
-    var live = assetLive[id];
-    var price = ticker && ticker.price != null ? Number(ticker.price) : (stats && stats.last != null ? Number(stats.last) : null);
-    if (price == null || !isFinite(price)) throw new Error("empty");
-    live.price = price;
-    if (stats) {
-      if (stats.high != null) live.high24h = Number(stats.high);
-      if (stats.low != null) live.low24h = Number(stats.low);
-      if (stats.open != null && Number(stats.open) > 0) {
-        live.changePct = ((price - Number(stats.open)) / Number(stats.open)) * 100;
-      }
-    }
-    live.source = "Coinbase (fallback)";
-    live.live = true;
-    live.changeDisplay = null;
-  }
-
-  function fetchCryptoQuote(id) {
-    var asset = ASSETS[id];
-    function fetchGeckoMarkets() {
-      var ids = asset.geckoId;
-      if (asset.geckoIdAlt) ids = asset.geckoId + "," + asset.geckoIdAlt;
-      var url = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=" + encodeURIComponent(ids) + "&price_change_percentage=7d";
-      return fetchJson(url).then(function (arr) {
-        if (!Array.isArray(arr) || !arr.length) throw new Error("empty");
-        var row = arr[0];
-        if (asset.geckoIdAlt && arr.length > 1) {
-          for (var i = 0; i < arr.length; i++) {
-            if (arr[i].id === asset.geckoId || arr[i].id === asset.geckoIdAlt) { row = arr[i]; break; }
-          }
-        }
-        applyGeckoMarketsRow(id, row);
-      });
-    }
-    function fetchCoinbasePrimary() {
-      if (!asset.coinbaseProduct) return Promise.reject(new Error("no-coinbase"));
-      var product = asset.coinbaseProduct;
-      var spotUrl = "https://api.coinbase.com/v2/prices/" + product + "/spot";
-      var statsUrl = "https://api.exchange.coinbase.com/products/" + product + "/stats";
-      var tickerUrl = "https://api.exchange.coinbase.com/products/" + product + "/ticker";
-      return Promise.all([
-        fetchJson(spotUrl).catch(function () { return null; }),
-        fetchJson(statsUrl).catch(function () { return null; }),
-        fetchJson(tickerUrl).catch(function () { return null; })
-      ]).then(function (triple) {
-        var spot = triple[0];
-        var stats = triple[1];
-        var ticker = triple[2];
-        var price = null;
-        if (spot && spot.data && spot.data.amount != null) price = Number(spot.data.amount);
-        if ((price == null || !isFinite(price)) && ticker && ticker.price != null) price = Number(ticker.price);
-        if ((price == null || !isFinite(price)) && stats && stats.last != null) price = Number(stats.last);
-        if (price == null || !isFinite(price)) throw new Error("empty");
-        applyCoinbaseFallback(id, { price: price }, stats || ticker);
-        assetLive[id].source = "Coinbase live";
-      });
-    }
-    if (asset.coinbaseProduct) {
-      return fetchCoinbasePrimary().catch(function () {
-        return fetchGeckoMarkets();
-      });
-    }
-    return fetchGeckoMarkets();
-  }
-
-  function fetchGoldApiQuote(id) {
-    var asset = ASSETS[id];
-    var sym = (asset.quote && asset.quote.symbol) || "XAU";
-    return fetchJson("https://api.gold-api.com/price/" + encodeURIComponent(sym)).then(function (data) {
-      if (!data || data.price == null) throw new Error("empty");
-      var live = assetLive[id];
-      var prev = live.price;
-      live.price = Number(data.price);
-      if (prev != null && isFinite(prev) && prev > 0) {
-        live.changePct = ((live.price - prev) / prev) * 100;
-      }
-      live.source = "gold-api.com";
-      live.live = true;
-      live.changeDisplay = null;
-      live.asOfLabel = nowPtLabel();
-      live.note = "Live spot via gold-api.com (CORS). Weekend tape may be thin.";
-    });
-  }
-
-  function parseCnbcNumber(v) {
-    if (v == null) return null;
-    var n = Number(String(v).replace(/[,%$]/g, "").trim());
-    return isFinite(n) ? n : null;
-  }
-
-  /* CNBC quote cache has Access-Control-Allow-Origin: * — works from GitHub Pages */
-  function fetchCnbcQuote(id) {
-    var asset = ASSETS[id];
-    var sym = (asset.quote && asset.quote.symbol) || null;
-    if (!sym) return Promise.reject(new Error("no-symbol"));
-    var url = "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=" +
-      encodeURIComponent(sym) + "&requestMethod=quick&exthrs=1&noform=1&partnerId=2&output=json";
-    return fetchJson(url).then(function (data) {
-      var arr = data && data.FormattedQuoteResult && data.FormattedQuoteResult.FormattedQuote;
-      if (!arr || !arr.length) throw new Error("empty");
-      var row = arr[0];
-      var price = parseCnbcNumber(row.last);
-      if (price == null) throw new Error("empty");
-      var live = assetLive[id];
-      live.price = price;
-      var prev = parseCnbcNumber(row.previous_day_closing);
-      var chgPct = parseCnbcNumber(row.change_pct);
-      if (chgPct == null && prev != null && prev > 0) chgPct = ((price - prev) / prev) * 100;
-      if (chgPct != null) live.changePct = chgPct;
-      var hi = parseCnbcNumber(row.high);
-      var lo = parseCnbcNumber(row.low);
-      if (hi != null) live.high24h = hi;
-      if (lo != null) live.low24h = lo;
-      live.source = "CNBC " + sym;
-      live.live = true;
-      live.changeDisplay = null;
-      live.asOfLabel = nowPtLabel();
-      live.note = "Live via CNBC quote API (CORS-friendly).";
-    });
-  }
-
-  function fetchYahooQuote(id) {
-    var asset = ASSETS[id];
-    var sym = (asset.quote && asset.quote.yahooSymbol) || asset.yahooSymbol;
-    if (!sym) return Promise.reject(new Error("no-symbol"));
-    var url = "https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(sym) + "?interval=1d&range=5d";
-    return fetchJson(url).then(function (data) {
-      var res = data && data.chart && data.chart.result && data.chart.result[0];
-      if (!res || !res.meta) throw new Error("empty");
-      var meta = res.meta;
-      var live = assetLive[id];
-      var price = meta.regularMarketPrice != null ? Number(meta.regularMarketPrice) : null;
-      if (price == null || !isFinite(price)) throw new Error("empty");
-      live.price = price;
-      if (meta.regularMarketDayHigh != null) live.high24h = Number(meta.regularMarketDayHigh);
-      if (meta.regularMarketDayLow != null) live.low24h = Number(meta.regularMarketDayLow);
-      var prev = meta.previousClose != null ? Number(meta.previousClose) : (meta.chartPreviousClose != null ? Number(meta.chartPreviousClose) : null);
-      if (meta.regularMarketChangePercent != null) live.changePct = Number(meta.regularMarketChangePercent);
-      else if (prev != null && prev > 0) live.changePct = ((price - prev) / prev) * 100;
-      live.source = "Yahoo Finance";
-      live.live = true;
-      live.changeDisplay = null;
-      live.asOfLabel = nowPtLabel();
-      live.note = "Browser quote (Yahoo). Often blocked by CORS.";
-    });
-  }
-
-  /* allorigins CORS proxy fallback for Yahoo (last resort) */
-  function fetchYahooViaProxy(id) {
-    var asset = ASSETS[id];
-    var sym = asset.yahooSymbol;
-    if (!sym) return Promise.reject(new Error("no-symbol"));
-    var target = "https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(sym) + "?interval=1d&range=1d";
-    var url = "https://api.allorigins.win/raw?url=" + encodeURIComponent(target);
-    return fetchJson(url).then(function (data) {
-      var res = data && data.chart && data.chart.result && data.chart.result[0];
-      if (!res || !res.meta) throw new Error("empty");
-      var meta = res.meta;
-      var live = assetLive[id];
-      var price = meta.regularMarketPrice != null ? Number(meta.regularMarketPrice) : null;
-      if (price == null || !isFinite(price)) throw new Error("empty");
-      live.price = price;
-      if (meta.regularMarketChangePercent != null) live.changePct = Number(meta.regularMarketChangePercent);
-      live.source = "Yahoo (via allorigins)";
-      live.live = true;
-      live.changeDisplay = null;
-      live.asOfLabel = nowPtLabel();
-      live.note = "Live via allorigins → Yahoo chart.";
-    });
-  }
-
-  function refreshAssetQuote(id, opts) {
-    opts = opts || {};
-    var asset = ASSETS[id];
-    var live = assetLive[id];
-    if (!asset || !live || live.refreshing) return Promise.resolve();
-    live.refreshing = true;
-    if (id === "btc") {
-      setBtcButtonsBusy(true);
-      setBtcLiveStamp("Fetching…", false);
-    }
-    var btn = document.getElementById("asset-modal-refresh");
-    if (modalState.open && modalState.assetId === id && btn) {
-      btn.disabled = true;
-      btn.classList.add("busy");
-      btn.textContent = "Refreshing…";
-    }
-
-    var p;
-    if (asset.kind === "crypto") {
-      p = fetchCryptoQuote(id);
-    } else if (asset.quote && asset.quote.type === "gold-api") {
-      p = fetchGoldApiQuote(id);
-    } else if (asset.quote && asset.quote.type === "cnbc") {
-      p = fetchCnbcQuote(id).catch(function () {
-        return fetchYahooQuote(id).catch(function () {
-          return fetchYahooViaProxy(id).catch(function () {
-            throw new Error("cors-or-network");
-          });
-        });
-      });
-    } else if (asset.quote && asset.quote.type === "yahoo") {
-      p = fetchYahooQuote(id).catch(function () {
-        return fetchYahooViaProxy(id).catch(function () {
-          throw new Error("cors-or-network");
-        });
-      });
-    } else {
-      p = Promise.reject(new Error("no-quote"));
-    }
-
-    return p.then(function () {
-      live.asOfLabel = nowPtLabel();
-      live.live = true;
-      applyAssetToSpotDom(id);
-      if (modalState.open && modalState.assetId === id) applyModalQuote(id);
-      if (id === "btc") {
-        setBtcLiveStamp("BTC updated just now · " + live.asOfLabel, true);
-        updateBtcHeroWidget();
-        if (opts.toast !== false) {
-          showToast("Bitcoin refreshed · " + formatAssetPrice(asset, live.price) + " · " + (live.source || ""));
-        }
-      } else if (opts.toast !== false) {
-        showToast(asset.ticker + " refreshed · " + formatAssetPrice(asset, live.price));
-      }
-    }).catch(function (err) {
-      var msg = "Couldn’t refresh " + asset.ticker;
-      if (err && err.message === "rate-limit") msg = asset.ticker + " APIs rate-limited — try again shortly";
-      else if (err && err.message === "cors-or-network") msg = asset.ticker + " live quote blocked — keeping last price";
-      else if (err && String(err.message).indexOf("http-") === 0) msg = asset.ticker + " API error (" + err.message.slice(5) + ")";
-      else if (typeof navigator !== "undefined" && navigator.onLine === false) msg = "Offline — refresh needs a network";
-      if (id === "btc") setBtcLiveStamp(msg, false);
-      /* Keep last good price; stamp meta so tiles are not silently frozen */
-      var meta = document.getElementById(id + "-spot-meta");
-      if (meta) {
-        var keep = live.price != null ? (formatAssetPrice(asset, live.price) + " · ") : "";
-        meta.innerHTML = "<span>" + (live.source || "Snapshot") + "</span> · " + (live.asOfLabel || "—") +
-          "<br>" + keep + msg;
-      }
-      if (opts.toast !== false) showToast(msg);
-      if (modalState.open && modalState.assetId === id) {
-        var stamp = document.getElementById("asset-modal-stamp");
-        if (stamp) stamp.textContent = msg;
-        applyModalQuote(id);
-      }
-    }).then(function () {
-      live.refreshing = false;
-      if (id === "btc") setBtcButtonsBusy(false);
-      if (btn) {
-        btn.disabled = false;
-        btn.classList.remove("busy");
-        btn.textContent = "Refresh";
-      }
-    });
-  }
-
-  function refreshBtcLive() {
-    return refreshAssetQuote("btc");
-  }
-
-  /* —— Charts —— */
-  function buildSparklineSvg(prices, label) {
-    var w = 640, h = 180, padX = 8, padY = 14;
-    var vals = prices.map(function (p) { return p[1]; });
-    var min = Math.min.apply(null, vals);
-    var max = Math.max.apply(null, vals);
-    if (max === min) max = min + 1;
-    var n = prices.length;
-    var pts = [];
-    for (var i = 0; i < n; i++) {
-      var x = padX + (i / Math.max(n - 1, 1)) * (w - padX * 2);
-      var y = padY + (1 - (vals[i] - min) / (max - min)) * (h - padY * 2);
-      pts.push(x.toFixed(2) + "," + y.toFixed(2));
-    }
-    var line = pts.join(" ");
-    var last = prices[n - 1][1];
-    var first = prices[0][1];
-    var up = last >= first;
-    var stroke = up ? "#8eae86" : "#c48474";
-    var area = padX.toFixed(2) + "," + (h - padY).toFixed(2) + " " + line + " " +
-      (w - padX).toFixed(2) + "," + (h - padY).toFixed(2);
-    var lastX = padX + ((n - 1) / Math.max(n - 1, 1)) * (w - padX * 2);
-    var lastY = padY + (1 - (last - min) / (max - min)) * (h - padY * 2);
-    var gid = "sparkFill-" + String(label || "a").replace(/[^a-z0-9]/gi, "");
-    return (
-      '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + (label || "24h") + ' price chart">' +
-      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="' + stroke + '" stop-opacity="0.35"/>' +
-      '<stop offset="100%" stop-color="' + stroke + '" stop-opacity="0"/>' +
-      '</linearGradient></defs>' +
-      '<polygon points="' + area + '" fill="url(#' + gid + ')"/>' +
-      '<polyline fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="' + line + '"/>' +
-      '<circle cx="' + lastX.toFixed(2) + '" cy="' + lastY.toFixed(2) + '" r="4" fill="' + stroke + '"/>' +
-      '</svg>'
-    );
-  }
-
-  function chartFallbackMsg(asset, reason) {
-    var extra = reason || "Chart API unavailable (rate limit, CORS, or network).";
-    return (
-      '<div class="chart-msg">' + extra +
-      '<br><br>Use the <strong>Interactive</strong> tab for a TradingView chart, or open externally:<br>' +
-      externalLinksHtml(asset) +
-      '</div>'
-    );
-  }
-
-  function renderSparkSeries(id, prices, sourceLabel) {
-    var asset = ASSETS[id];
-    var live = assetLive[id];
-    var vals = prices.map(function (p) { return p[1]; });
-    var hi = Math.max.apply(null, vals);
-    var lo = Math.min.apply(null, vals);
-    var last = vals[vals.length - 1];
-    live.high24h = hi;
-    live.low24h = lo;
-    live.price = last;
-    applyAssetToSpotDom(id);
-    if (modalState.open && modalState.assetId === id) applyModalQuote(id);
-    var wrap = document.getElementById("asset-chart-spark");
-    if (wrap) wrap.innerHTML = buildSparklineSvg(prices, asset.ticker);
-    var stamp = document.getElementById("asset-modal-stamp");
-    if (stamp) stamp.textContent = prices.length + " points · last 24h · " + sourceLabel;
-    var sub = document.getElementById("asset-modal-sub");
-    if (sub) sub.textContent = asset.ticker + " · " + (asset.unit || "") + " · " + sourceLabel;
-  }
-
-  function loadCryptoSpark(id) {
-    var asset = ASSETS[id];
-    var wrap = document.getElementById("asset-chart-spark");
-    var stamp = document.getElementById("asset-modal-stamp");
-    var live = assetLive[id];
-    if (!wrap || live.chartLoading) return;
-    live.chartLoading = true;
-    wrap.innerHTML = '<div class="chart-msg">Loading 24h series…</div>';
-    if (stamp) stamp.textContent = "Fetching…";
-    function fetchGeckoSpark() {
-      var geckoUrl = "https://api.coingecko.com/api/v3/coins/" + encodeURIComponent(asset.geckoId) + "/market_chart?vs_currency=usd&days=1";
-      var tryAlt = null;
-      if (asset.geckoIdAlt) {
-        tryAlt = function () {
-          return fetchJson("https://api.coingecko.com/api/v3/coins/" + encodeURIComponent(asset.geckoIdAlt) + "/market_chart?vs_currency=usd&days=1");
-        };
-      }
-      return fetchJson(geckoUrl)
-        .then(function (data) {
-          var prices = data && data.prices;
-          if (!prices || !prices.length) throw new Error("empty");
-          renderSparkSeries(id, prices, "CoinGecko");
-        })
-        .catch(function () {
-          if (!tryAlt) throw new Error("no-alt");
-          return tryAlt().then(function (data) {
-            var prices = data && data.prices;
-            if (!prices || !prices.length) throw new Error("empty");
-            renderSparkSeries(id, prices, "CoinGecko");
-          });
-        });
-    }
-    function fetchCoinbaseSpark() {
-      if (!asset.coinbaseProduct) return Promise.reject(new Error("no-cb"));
-      return fetchJson("https://api.exchange.coinbase.com/products/" + asset.coinbaseProduct + "/candles?granularity=900").then(function (candles) {
-        if (!Array.isArray(candles) || !candles.length) throw new Error("empty");
-        var slice = candles.slice(0, 96);
-        var prices = slice.map(function (c) {
-          return [Number(c[0]) * 1000, Number(c[4])];
-        }).reverse();
-        renderSparkSeries(id, prices, "Coinbase live");
-      });
-    }
-    var chain = asset.coinbaseProduct
-      ? fetchCoinbaseSpark().catch(function () { return fetchGeckoSpark(); })
-      : fetchGeckoSpark();
-    chain
-      .catch(function (err) {
-        var reason = "Couldn’t load the 24h SVG chart.";
-        if (err && err.message === "rate-limit") reason = "APIs rate-limited the chart request.";
-        else if (err && String(err.message).indexOf("http-") === 0) reason = "Chart API error (HTTP " + err.message.slice(5) + ").";
-        wrap.innerHTML = chartFallbackMsg(asset, reason);
-        if (stamp) stamp.textContent = "SVG unavailable — try Interactive";
-      })
-      .then(function () {
-        live.chartLoading = false;
-      });
-  }
-
-  function loadMacroSparkPlaceholder(id) {
-    var asset = ASSETS[id];
-    var wrap = document.getElementById("asset-chart-spark");
-    var stamp = document.getElementById("asset-modal-stamp");
-    if (!wrap) return;
-    wrap.innerHTML =
-      '<div class="chart-msg">No CORS-friendly 24h series for ' + asset.ticker +
-      ' in a file:// / browser-only setup.<br><br>Open the <strong>Interactive</strong> tab for a live TradingView chart, or use external links below.<br><br>' +
-      externalLinksHtml(asset) + '</div>';
-    if (stamp) stamp.textContent = "Use Interactive · TradingView " + asset.tvSymbol;
-  }
-
-  function tradingViewEmbedUrl(symbol) {
-    // Require an explicit symbol — never omit it (TradingView silently falls back to AAPL).
-    var sym = String(symbol == null ? "" : symbol).trim();
-    if (!sym) {
-      console.warn("tradingViewEmbedUrl: missing symbol; refusing AAPL fallback");
-      return "about:blank";
-    }
-    var params = [
-      "symbol=" + encodeURIComponent(sym),
-      "interval=60",
-      "theme=dark",
-      "style=1",
-      "locale=en",
-      "toolbar_bg=%231a1814",
-      "enable_publishing=false",
-      "hide_top_toolbar=false",
-      "hide_legend=false",
-      "save_image=false",
-      "calendar=false",
-      "hideideas=1",
-      "withdateranges=1",
-      "timezone=" + encodeURIComponent("America/Vancouver")
-    ].join("&");
-    return "https://s.tradingview.com/widgetembed/?" + params;
-  }
-
-  function loadTradingView(id) {
-    var asset = ASSETS[id];
-    var wrap = document.getElementById("asset-chart-tv");
-    if (!wrap || !asset) return;
-    var sym = asset.tvSymbol;
-    if (!sym) {
-      wrap.innerHTML = '<div class="chart-msg">No TradingView symbol configured for ' +
-        (asset.ticker || id) + '.</div>';
-      return;
-    }
-    var src = tradingViewEmbedUrl(sym);
-    wrap.innerHTML =
-      '<iframe title="' + asset.name + ' TradingView chart" src="' + src +
-      '" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
-  }
-
-  function setModalTab(tab) {
-    modalState.tab = tab;
-    var sparkTab = document.getElementById("tab-spark");
-    var tvTab = document.getElementById("tab-tv");
-    var sparkPanel = document.getElementById("asset-chart-spark");
-    var tvPanel = document.getElementById("asset-chart-tv");
-    if (sparkTab) {
-      sparkTab.classList.toggle("is-active", tab === "spark");
-      sparkTab.setAttribute("aria-selected", tab === "spark" ? "true" : "false");
-    }
-    if (tvTab) {
-      tvTab.classList.toggle("is-active", tab === "tv");
-      tvTab.setAttribute("aria-selected", tab === "tv" ? "true" : "false");
-    }
-    if (sparkPanel) sparkPanel.hidden = tab !== "spark";
-    if (tvPanel) tvPanel.hidden = tab !== "tv";
-    if (tab === "tv" && modalState.assetId) loadTradingView(modalState.assetId);
-  }
-
-  function openAssetDetail(id) {
-    var asset = ASSETS[id];
-    if (!asset) return;
-    var modal = document.getElementById("asset-modal");
-    if (!modal) return;
-    modalState.assetId = id;
-    modalState.open = true;
-    var title = document.getElementById("asset-modal-title");
-    var sub = document.getElementById("asset-modal-sub");
-    if (title) title.textContent = asset.name;
-    if (sub) sub.textContent = asset.ticker + (asset.unit ? " · " + asset.unit : "") + " · " + (asset.tvSymbol || "");
-    applyModalQuote(id);
-    modal.hidden = false;
-    void modal.offsetWidth;
-    modal.classList.add("open");
-    document.body.style.overflow = "hidden";
-
-    /* Default tab: crypto → 24h SVG; macro → Interactive (TV) */
-    if (asset.kind === "crypto") {
-      setModalTab("spark");
-      loadCryptoSpark(id);
-    } else {
-      setModalTab("tv");
-      loadMacroSparkPlaceholder(id);
-    }
-    /* Refresh quote in background */
-    refreshAssetQuote(id, { toast: false });
-    var closeBtn = document.getElementById("asset-modal-close");
-    if (closeBtn) closeBtn.focus();
-  }
-
-  function closeAssetDetail() {
-    var modal = document.getElementById("asset-modal");
-    if (!modal) return;
-    modal.classList.remove("open");
-    modal.hidden = true;
-    modalState.open = false;
-    modalState.assetId = null;
-    document.body.style.overflow = "";
-    var tv = document.getElementById("asset-chart-tv");
-    if (tv) tv.innerHTML = '<div class="chart-msg">TradingView loads when you open Interactive.</div>';
-  }
-
-  function openBtcChart() { openAssetDetail("btc"); }
-  function closeBtcChart() { closeAssetDetail(); }
-
-  function initAssetDetail() {
-    function onRefreshBtc(e) {
-      if (e) { e.preventDefault(); e.stopPropagation(); }
-      refreshBtcLive();
-    }
-    ["btn-btc-refresh", "btn-btc-refresh-card", "btn-btc-hero-refresh"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) el.addEventListener("click", onRefreshBtc, false);
-    });
-    var heroChart = document.getElementById("btn-btc-hero-chart");
-    if (heroChart) {
-      heroChart.addEventListener("click", function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        openAssetDetail("btc");
-      }, false);
-    }
-    var hero = document.getElementById("btc-hero");
-    if (hero) {
-      hero.addEventListener("click", function (e) {
-        if (e.target.closest("button")) return;
-        openAssetDetail("btc");
-      }, false);
-      hero.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openAssetDetail("btc");
-        }
-      }, false);
-    }
-    try { updateBtcHeroWidget(); } catch (e) {}
-    /* Paint baked snapshots onto tiles immediately, then live-refresh macros */
-    ["xau", "wti", "spx", "btc", "us10y"].forEach(function (id) {
-      try { applyAssetToSpotDom(id); } catch (e) {}
-    });
-    function refreshPrimarySpots() {
-      ["xau", "wti", "spx", "btc", "us10y"].forEach(function (id) {
-        refreshAssetQuote(id, { toast: false });
-      });
-    }
-    refreshPrimarySpots();
-    /* Auto-refresh gold / WTI / SPX / BTC / US10Y every 60s (no toast spam) */
-    if (!window._primarySpotAutoTimer) {
-      window._primarySpotAutoTimer = setInterval(refreshPrimarySpots, 60000);
-      window.addEventListener("beforeunload", function () {
-        if (window._primarySpotAutoTimer) {
-          clearInterval(window._primarySpotAutoTimer);
-          window._primarySpotAutoTimer = null;
-        }
-      });
-    }
-
-    document.querySelectorAll(".btn-open-asset").forEach(function (btn) {
-      btn.addEventListener("click", function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        var id = btn.getAttribute("data-asset");
-        if (id) openAssetDetail(id);
-      });
-    });
-
-    document.querySelectorAll(".spot[data-asset]").forEach(function (el) {
-      el.addEventListener("click", function (e) {
-        if (e.target.closest("button")) return;
-        var id = el.getAttribute("data-asset");
-        if (id) openAssetDetail(id);
-      });
-      el.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          var id = el.getAttribute("data-asset");
-          if (id) openAssetDetail(id);
-        }
-      });
-    });
-
-    document.querySelectorAll("tr.wl-row[data-asset]").forEach(function (el) {
-      el.addEventListener("click", function (e) {
-        if (e.target.closest("button")) return;
-        var id = el.getAttribute("data-asset");
-        if (id) openAssetDetail(id);
-      });
-      el.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          var id = el.getAttribute("data-asset");
-          if (id) openAssetDetail(id);
-        }
-      });
-    });
-
-    var modal = document.getElementById("asset-modal");
-    var closeBtn = document.getElementById("asset-modal-close");
-    if (closeBtn) closeBtn.addEventListener("click", closeAssetDetail);
-    if (modal) {
-      modal.addEventListener("click", function (e) {
-        if (e.target === modal) closeAssetDetail();
-      });
-    }
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        var m = document.getElementById("asset-modal");
-        if (m && m.classList.contains("open")) closeAssetDetail();
-      }
-    });
-
-    var refreshBtn = document.getElementById("asset-modal-refresh");
-    if (refreshBtn) {
-      refreshBtn.addEventListener("click", function (e) {
-        e.preventDefault();
-        if (modalState.assetId) refreshAssetQuote(modalState.assetId);
-      });
-    }
-
-    ["tab-spark", "tab-tv"].forEach(function (tid) {
-      var t = document.getElementById(tid);
-      if (!t) return;
-      t.addEventListener("click", function () {
-        var tab = t.getAttribute("data-tab");
-        if (!tab) return;
-        setModalTab(tab);
-        if (tab === "spark" && modalState.assetId) {
-          var a = ASSETS[modalState.assetId];
-          if (a && a.kind === "crypto") loadCryptoSpark(modalState.assetId);
-          else loadMacroSparkPlaceholder(modalState.assetId);
-        }
-      });
-    });
-  }
-
-
-  try {
-    initAssetDetail();
-  } catch (err) {
-    try { console.error("initAssetDetail", err); } catch (e) {}
-  }
   try {
     initEditable();
 
