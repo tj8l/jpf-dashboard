@@ -209,9 +209,9 @@
   ],
   "habits": [
     {
-      "id": "sleep",
-      "label": "Sleep",
-      "target": "In bed at a sane hour",
+      "id": "75h-diet",
+      "label": "Follow diet (no cheats, no alcohol)",
+      "target": "Daily · done or not done",
       "week": [
         false,
         false,
@@ -223,9 +223,9 @@
       ]
     },
     {
-      "id": "exercise",
-      "label": "Exercise",
-      "target": "Move the body — practice counts",
+      "id": "75h-workout-1",
+      "label": "Workout 1 · 45 min",
+      "target": "Daily · done or not done",
       "week": [
         false,
         false,
@@ -237,9 +237,9 @@
       ]
     },
     {
-      "id": "meditation",
-      "label": "Meditation",
-      "target": "Ten quiet minutes",
+      "id": "75h-workout-2",
+      "label": "Workout 2 · 45 min (outdoors)",
+      "target": "Daily · done or not done",
       "week": [
         false,
         false,
@@ -251,9 +251,37 @@
       ]
     },
     {
-      "id": "reading",
-      "label": "Reading",
-      "target": "A few pages, not a feed",
+      "id": "75h-water",
+      "label": "Drink 1 gallon (3.8 L) water",
+      "target": "Daily · done or not done",
+      "week": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "75h-read",
+      "label": "Read 10 pages nonfiction",
+      "target": "Daily · done or not done",
+      "week": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "75h-photo",
+      "label": "Take daily progress photo",
+      "target": "Daily · done or not done",
       "week": [
         false,
         false,
