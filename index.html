@@ -2117,6 +2117,48 @@ window.__JPF_BAKED__ = {"calendar.json":{"timezone":"America/Vancouver","fetched
   .critical-head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
   .op-launch { display: inline-block; padding: 4px 10px; border: 1px solid var(--hud-line); background: rgba(217,35,46,0.08); color: #f5f5f5; text-decoration: none; font-family: var(--mono); white-space: nowrap; }
   .op-launch:hover, .op-launch:focus-visible { border-color: var(--hud-crimson-hi); box-shadow: 0 0 12px rgba(217,35,46,0.45); outline: none; }
+  .mission {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 132px; margin: 4px 0 22px; padding: 36px 40px;
+    font-family: var(--sans); font-size: clamp(24px, 3.2vw, 38px); font-weight: 900;
+    line-height: 1.2; letter-spacing: .025em; text-transform: uppercase; color: #fff;
+    text-wrap: balance; overflow-wrap: break-word;
+    text-shadow: 0 0 18px rgba(255,59,71,.45);
+    border: 1px solid var(--hud-line); border-left: 4px solid var(--hud-crimson-hi);
+    background: linear-gradient(90deg, rgba(217,35,46,.22), rgba(14,14,16,.78) 45%, rgba(217,35,46,.16)) !important;
+    box-shadow: 0 0 28px rgba(217,35,46,.16), inset 0 0 28px rgba(217,35,46,.10);
+  }
+  .mission::before, .mission::after {
+    content: ''; position: absolute; width: 20px; height: 20px; pointer-events: none;
+    border-color: var(--hud-crimson-hi); border-style: solid;
+    filter: drop-shadow(0 0 4px rgba(255,59,71,.7));
+  }
+  .mission::before { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+  .mission::after { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+  #operator .card-head { align-items: center; }
+  .critical-wl {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 14px; padding: 8px 14px;
+    border: 1px solid var(--hud-line); background: rgba(10,10,12,.55);
+  }
+  .critical-wl-label { font-family: var(--mono); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #f5f5f5; }
+  .critical-wl-controls { display: flex; align-items: center; gap: 8px; }
+  .critical-wl-sep { color: #a1a1a6; font-family: var(--mono); font-size: 22px; font-weight: 700; }
+  .critical-wl-btn {
+    appearance: none; box-sizing: border-box; width: 46px; height: 46px; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 3px solid transparent; border-radius: 50% !important;
+    background: transparent; color: #d4d4d8; font-family: var(--sans); font-size: 24px;
+    font-weight: 900; line-height: 1; cursor: pointer; transition: border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  }
+  .critical-wl-btn:hover { color: #fff; border-color: rgba(245,245,245,.3); }
+  .critical-wl-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .critical-wl-btn.wl-win[aria-pressed='true'] { color: #22c55e; border-color: #22c55e; background: rgba(34,197,94,.12); box-shadow: 0 0 14px rgba(34,197,94,.65), inset 0 0 10px rgba(34,197,94,.25); text-shadow: 0 0 8px rgba(34,197,94,.55); }
+  .critical-wl-btn.wl-loss[aria-pressed='true'] { color: #ff3b47; border-color: #e62e3a; background: rgba(230,46,58,.12); box-shadow: 0 0 14px rgba(230,46,58,.65), inset 0 0 10px rgba(230,46,58,.25); text-shadow: 0 0 8px rgba(230,46,58,.55); }
+  @media (max-width: 600px) {
+    .mission { min-height: 112px; padding: 28px 20px; margin: 2px 0 18px; font-size: 27px; letter-spacing: .01em; }
+  }
+  @media (prefers-reduced-motion: reduce) { .critical-wl-btn { transition: none; } }
 </style>
 </head>
 <body>
@@ -2142,16 +2184,24 @@ window.__JPF_BAKED__ = {"calendar.json":{"timezone":"America/Vancouver","fetched
 <div class="daily-discipline">
       <section class="card" id="operator">
         <div class="card-head">
-          <h2>Operator Standard · 5 Critical Tasks</h2>
+          <h2>Operator Standard · 3 Critical Tasks</h2>
           <div class="critical-head-actions">
             <a class="btn btn-sm op-launch" id="operator-launch" href="https://app.operatorstandard.com/daily-briefing" target="_blank" rel="noopener noreferrer" title="Open The Operator Standard daily briefing">Daily Briefing ↗</a>
-            <span class="critical-score" id="critical-score" aria-live="polite">0/5</span>
+            <span class="critical-score" id="critical-score" aria-live="polite">0/3</span>
+          </div>
+        </div>
+        <div class="critical-wl" role="group" aria-label="Win or loss">
+          <span class="critical-wl-label">Win / Loss</span>
+          <div class="critical-wl-controls">
+            <button type="button" class="critical-wl-btn wl-win" data-wl="W" aria-label="Win" title="Mark as a win" aria-pressed="false">W</button>
+            <span class="critical-wl-sep" aria-hidden="true">/</span>
+            <button type="button" class="critical-wl-btn wl-loss" data-wl="L" aria-label="Loss" title="Mark as a loss" aria-pressed="false">L</button>
           </div>
         </div>
         <div class="hud-progress">
           <span class="hud-progress-name">Progress</span>
-          <div class="hud-progress-track" role="progressbar" aria-label="Critical tasks done" aria-valuemin="0" aria-valuemax="5"><div class="hud-progress-fill" id="critical-bar"></div></div>
-          <span class="hud-progress-val" id="critical-bar-label">0/5</span>
+          <div class="hud-progress-track" role="progressbar" aria-label="Critical tasks done" aria-valuemin="0" aria-valuemax="3"><div class="hud-progress-fill" id="critical-bar"></div></div>
+          <span class="hud-progress-val" id="critical-bar-label">0/3</span>
         </div>
         <ol class="critical-list" id="critical-list">
           <li class="critical-row" data-critical="0">
@@ -2168,16 +2218,6 @@ window.__JPF_BAKED__ = {"calendar.json":{"timezone":"America/Vancouver","fetched
             <span class="critical-num">3</span>
             <input class="critical-text" type="text" placeholder="Critical task 3" aria-label="Critical task 3">
             <input class="critical-check" type="checkbox" aria-label="Mark critical task 3 done">
-          </li>
-          <li class="critical-row" data-critical="3">
-            <span class="critical-num">4</span>
-            <input class="critical-text" type="text" placeholder="Critical task 4" aria-label="Critical task 4">
-            <input class="critical-check" type="checkbox" aria-label="Mark critical task 4 done">
-          </li>
-          <li class="critical-row" data-critical="4">
-            <span class="critical-num">5</span>
-            <input class="critical-text" type="text" placeholder="Critical task 5" aria-label="Critical task 5">
-            <input class="critical-check" type="checkbox" aria-label="Mark critical task 5 done">
           </li>
         </ol>
         <div class="edit-bar">
@@ -2395,7 +2435,7 @@ window.__JPF_BAKED__ = {"calendar.json":{"timezone":"America/Vancouver","fetched
   }
 
   function normalizeCritical(items) {
-    return Array.from({ length: 5 }, function (_, i) {
+    return Array.from({ length: 3 }, function (_, i) {
       var item = Array.isArray(items) && items[i] ? items[i] : {};
       return {
         text: typeof item.text === "string" ? item.text : "",
@@ -2407,6 +2447,8 @@ window.__JPF_BAKED__ = {"calendar.json":{"timezone":"America/Vancouver","fetched
   function emptyStore() {
     return {
       criticalTasks: normalizeCritical([]),
+      criticalWL: null,
+      retiredCriticalTasks: [],
       checks: [false, false, false, false, false, false],
       extraSaved: {},
       habitsVersion: HABITS_VERSION,
@@ -2444,7 +2486,15 @@ window.__JPF_BAKED__ = {"calendar.json":{"timezone":"America/Vancouver","fetched
         s = migrateFullArrays(parsed);
       }
       s.criticalTasks = normalizeCritical(parsed.criticalTasks);
-      var known = ["criticalTasks", "taskOverrides", "habitOverrides", "addedTasks", "addedHabits",
+      s.criticalWL = parsed.criticalWL === "W" || parsed.criticalWL === "L" ? parsed.criticalWL : null;
+      s.retiredCriticalTasks = Array.isArray(parsed.retiredCriticalTasks) ? parsed.retiredCriticalTasks : [];
+      if (Array.isArray(parsed.criticalTasks) && parsed.criticalTasks.length > 3) {
+        var retired = parsed.criticalTasks.slice(3);
+        if (retired.some(function (item) { return item && (item.text || item.done); })) {
+          s.retiredCriticalTasks = retired;
+        }
+      }
+      var known = ["criticalTasks", "criticalWL", "retiredCriticalTasks", "taskOverrides", "habitOverrides", "addedTasks", "addedHabits",
         "deletedTaskIds", "deletedHabitIds", "savedAt", "refreshRequestedAt",
         "habitsVersion", "habitWeekStart", "habitStartDate"];
       Object.keys(parsed).forEach(function (k) {
@@ -2536,6 +2586,8 @@ window.__JPF_BAKED__ = {"calendar.json":{"timezone":"America/Vancouver","fetched
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.assign({}, store.extraSaved || {}, {
         criticalTasks: store.criticalTasks,
+        criticalWL: store.criticalWL,
+        retiredCriticalTasks: store.retiredCriticalTasks || [],
         checks: store.checks,
         checksDate: store.checksDate,
         streak: store.streak,
@@ -2866,20 +2918,25 @@ window.__JPF_BAKED__ = {"calendar.json":{"timezone":"America/Vancouver","fetched
       row.querySelector(".critical-check").checked = item.done;
       row.classList.toggle("is-done", item.done);
     });
+    document.querySelectorAll("#operator [data-wl]").forEach(function (button) {
+      button.setAttribute("aria-pressed", button.getAttribute("data-wl") === store.criticalWL ? "true" : "false");
+    });
     updateCriticalScore();
   }
 
   function updateCriticalScore() {
     var count = store.criticalTasks.filter(function (item) { return item.done; }).length;
     var badge = document.getElementById("critical-score");
-    badge.textContent = count + "/5" + (count === 5 ? " · WIN THE DAY" : "");
-    badge.classList.toggle("is-win", count === 5);
+    badge.textContent = count + "/3" + (count === 3 ? " · WIN THE DAY" : "");
+    badge.classList.toggle("is-win", count === 3);
     var bar = document.getElementById("critical-bar");
-    if (bar) bar.style.width = (count / 5 * 100) + "%";
+    if (bar) bar.style.width = (count / 3 * 100) + "%";
     var lbl = document.getElementById("critical-bar-label");
-    if (lbl) lbl.textContent = count + "/5";
+    if (lbl) lbl.textContent = count + "/3";
     var card = document.getElementById("operator");
-    if (card) card.classList.toggle("is-win", count === 5);
+    if (card) card.classList.toggle("is-win", count === 3);
+    var track = bar && bar.parentElement;
+    if (track) track.setAttribute("aria-valuenow", String(count));
   }
 
   function saveCritical() {
@@ -2906,12 +2963,23 @@ window.__JPF_BAKED__ = {"calendar.json":{"timezone":"America/Vancouver","fetched
       row.classList.toggle("is-done", e.target.checked);
       saveCritical();
     });
+    document.querySelectorAll("#operator [data-wl]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var value = button.getAttribute("data-wl");
+        store.criticalWL = store.criticalWL === value ? null : value;
+        saveCritical();
+        renderCritical();
+      });
+    });
     document.getElementById("critical-reset").addEventListener("click", function () {
+      store.criticalWL = null;
       store.criticalTasks.forEach(function (item) { item.done = false; });
       saveCritical();
       renderCritical();
     });
     document.getElementById("critical-clear").addEventListener("click", function () {
+      store.criticalWL = null;
+      store.retiredCriticalTasks = [];
       store.criticalTasks.forEach(function (item) { item.text = ""; item.done = false; });
       saveCritical();
       renderCritical();
