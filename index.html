@@ -2434,9 +2434,12 @@ window.__JPF_BAKED__ = {"calendar.json":{"timezone":"America/Vancouver","fetched
     return d.toISOString().slice(0, 10);
   }
 
-  var TGR_CH1_SEED_ID = "tgr-ch1-v2";
-  var TGR_CH1_OLD_TASK = "TGR Ch. 1: Write 3 lines (10-yr sovereignty #, target date, weekly prospecting) & read aloud 2x daily";
-  var TGR_CH1_TASK = "TGR Ch. 1: Study the chapter, write key takeaways, read them aloud 2x daily.";
+  var TGR_CH1_SEED_ID = "tgr-ch1-v3";
+  var TGR_CH1_OLD_TASKS = [
+    "TGR Ch. 1: Write 3 lines (10-yr sovereignty #, target date, weekly prospecting) & read aloud 2x daily",
+    "TGR Ch. 1: Study the chapter, write key takeaways, read them aloud 2x daily."
+  ];
+  var TGR_CH1_TASK = "2027-01-02 · TGR Ch. 1: Study the chapter, write key takeaways, work on your definite-desire statement, read aloud 2x daily.";
 
   function normalizeCritical(items) {
     return Array.from({ length: 3 }, function (_, i) {
@@ -2453,7 +2456,7 @@ window.__JPF_BAKED__ = {"calendar.json":{"timezone":"America/Vancouver","fetched
     if (s.criticalSeeded.indexOf(TGR_CH1_SEED_ID) >= 0) return;
     var replaced = false;
     s.criticalTasks.forEach(function (item) {
-      if (item && item.text === TGR_CH1_OLD_TASK) {
+      if (item && TGR_CH1_OLD_TASKS.indexOf(item.text) >= 0) {
         item.text = TGR_CH1_TASK;
         replaced = true;
       }
