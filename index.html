@@ -2434,8 +2434,9 @@ window.__JPF_BAKED__ = {"calendar.json":{"timezone":"America/Vancouver","fetched
     return d.toISOString().slice(0, 10);
   }
 
-  var TGR_CH1_SEED_ID = "tgr-ch1-v1";
-  var TGR_CH1_TASK = "TGR Ch. 1: Write 3 lines (10-yr sovereignty #, target date, weekly prospecting) & read aloud 2x daily";
+  var TGR_CH1_SEED_ID = "tgr-ch1-v2";
+  var TGR_CH1_OLD_TASK = "TGR Ch. 1: Write 3 lines (10-yr sovereignty #, target date, weekly prospecting) & read aloud 2x daily";
+  var TGR_CH1_TASK = "TGR Ch. 1: Study the chapter, write key takeaways, read them aloud 2x daily.";
 
   function normalizeCritical(items) {
     return Array.from({ length: 3 }, function (_, i) {
@@ -2450,12 +2451,21 @@ window.__JPF_BAKED__ = {"calendar.json":{"timezone":"America/Vancouver","fetched
   function seedCriticalOnce(s) {
     if (!Array.isArray(s.criticalSeeded)) s.criticalSeeded = [];
     if (s.criticalSeeded.indexOf(TGR_CH1_SEED_ID) >= 0) return;
-    var exists = s.criticalTasks.some(function (item) {
-      return item && typeof item.text === "string" && /tgr ch\.?\s*1|sovereignty/i.test(item.text);
+    var replaced = false;
+    s.criticalTasks.forEach(function (item) {
+      if (item && item.text === TGR_CH1_OLD_TASK) {
+        item.text = TGR_CH1_TASK;
+        replaced = true;
+      }
     });
-    if (!exists) {
-      var emptyIdx = s.criticalTasks.findIndex(function (item) { return !item || !item.text || !item.text.trim(); });
-      if (emptyIdx >= 0) s.criticalTasks[emptyIdx].text = TGR_CH1_TASK;
+    if (!replaced) {
+      var exists = s.criticalTasks.some(function (item) {
+        return item && typeof item.text === "string" && item.text.trim() === TGR_CH1_TASK;
+      });
+      if (!exists) {
+        var emptyIdx = s.criticalTasks.findIndex(function (item) { return !item || !item.text || !item.text.trim(); });
+        if (emptyIdx >= 0) s.criticalTasks[emptyIdx].text = TGR_CH1_TASK;
+      }
     }
     s.criticalSeeded.push(TGR_CH1_SEED_ID);
   }
