@@ -2434,6 +2434,9 @@ window.__JPF_BAKED__ = {"calendar.json":{"timezone":"America/Vancouver","fetched
     return d.toISOString().slice(0, 10);
   }
 
+  var TGR_CH1_SEED_ID = "tgr-ch1-v1";
+  var TGR_CH1_TASK = "TGR Ch. 1: Write 3 lines (10-yr sovereignty #, target date, weekly prospecting) & read aloud 2x daily";
+
   function normalizeCritical(items) {
     return Array.from({ length: 3 }, function (_, i) {
       var item = Array.isArray(items) && items[i] ? items[i] : {};
@@ -2444,10 +2447,24 @@ window.__JPF_BAKED__ = {"calendar.json":{"timezone":"America/Vancouver","fetched
     });
   }
 
+  function seedCriticalOnce(s) {
+    if (!Array.isArray(s.criticalSeeded)) s.criticalSeeded = [];
+    if (s.criticalSeeded.indexOf(TGR_CH1_SEED_ID) >= 0) return;
+    var exists = s.criticalTasks.some(function (item) {
+      return item && typeof item.text === "string" && /tgr ch\.?\s*1|sovereignty/i.test(item.text);
+    });
+    if (!exists) {
+      var emptyIdx = s.criticalTasks.findIndex(function (item) { return !item || !item.text || !item.text.trim(); });
+      if (emptyIdx >= 0) s.criticalTasks[emptyIdx].text = TGR_CH1_TASK;
+    }
+    s.criticalSeeded.push(TGR_CH1_SEED_ID);
+  }
+
   function emptyStore() {
     return {
-      criticalTasks: normalizeCritical([]),
+      criticalTasks: normalizeCritical([{ text: TGR_CH1_TASK, done: false }]),
       criticalWL: null,
+      criticalSeeded: [TGR_CH1_SEED_ID],
       retiredCriticalTasks: [],
       checks: [false, false, false, false, false, false],
       extraSaved: {},
@@ -2487,6 +2504,8 @@ window.__JPF_BAKED__ = {"calendar.json":{"timezone":"America/Vancouver","fetched
       }
       s.criticalTasks = normalizeCritical(parsed.criticalTasks);
       s.criticalWL = parsed.criticalWL === "W" || parsed.criticalWL === "L" ? parsed.criticalWL : null;
+      s.criticalSeeded = Array.isArray(parsed.criticalSeeded) ? parsed.criticalSeeded.slice() : [];
+      seedCriticalOnce(s);
       s.retiredCriticalTasks = Array.isArray(parsed.retiredCriticalTasks) ? parsed.retiredCriticalTasks : [];
       if (Array.isArray(parsed.criticalTasks) && parsed.criticalTasks.length > 3) {
         var retired = parsed.criticalTasks.slice(3);
@@ -2494,7 +2513,7 @@ window.__JPF_BAKED__ = {"calendar.json":{"timezone":"America/Vancouver","fetched
           s.retiredCriticalTasks = retired;
         }
       }
-      var known = ["criticalTasks", "criticalWL", "retiredCriticalTasks", "taskOverrides", "habitOverrides", "addedTasks", "addedHabits",
+      var known = ["criticalTasks", "criticalWL", "criticalSeeded", "retiredCriticalTasks", "taskOverrides", "habitOverrides", "addedTasks", "addedHabits",
         "deletedTaskIds", "deletedHabitIds", "savedAt", "refreshRequestedAt",
         "habitsVersion", "habitWeekStart", "habitStartDate"];
       Object.keys(parsed).forEach(function (k) {
@@ -2587,6 +2606,7 @@ window.__JPF_BAKED__ = {"calendar.json":{"timezone":"America/Vancouver","fetched
       localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.assign({}, store.extraSaved || {}, {
         criticalTasks: store.criticalTasks,
         criticalWL: store.criticalWL,
+        criticalSeeded: store.criticalSeeded || [],
         retiredCriticalTasks: store.retiredCriticalTasks || [],
         checks: store.checks,
         checksDate: store.checksDate,
