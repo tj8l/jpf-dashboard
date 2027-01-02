@@ -1,8 +1,8 @@
 {
   "meta": {
     "timezone": "America/Vancouver",
-    "lastUpdated": "2027-01-01T04:49:01-07:00",
-    "lastUpdatedLabel": "Fri Jan 1, 2027 · 4:49 AM PT",
+    "lastUpdated": "2027-01-02T04:48:34-07:00",
+    "lastUpdatedLabel": "Sat Jan 2, 2027 · 4:48 AM PT",
     "updatedBy": "assistant-scheduled-refresh",
     "notes": "User-editable source of truth for tasks (the To-do list), habits, watchlist, and notes. In the browser, tasks/habits also edit via localStorage key jpf-dashboard-v1 (stable ids merge over these defaults so an assistant HTML refresh does not wipe local edits). Prices and news are snapshots the assistant refreshes. Calendar events live in calendar.json. Weather for Langley lives in weather.json and under weather in this file. Browser AssetDetail modal: every primary market spot (XAU, WTI, BTC, SPX, US10Y) and crypto watchlist row opens live price + chart. Crypto uses Coinbase first (+ CoinGecko fallback); gold uses gold-api.com (CORS); WTI/SPX/US10Y use CNBC quote API (CORS-friendly) with Yahoo/allorigins fallback. Does not write localStorage for prices."
   },
@@ -342,18 +342,18 @@
     "location": "Langley, BC",
     "conditionsShort": "Seasonal",
     "temp": {
-      "highC": 8,
-      "lowC": 3,
-      "highF": 46,
-      "lowF": 37,
-      "displayC": "8° / 3°C",
-      "displayF": "46° / 37°F",
-      "currentC": 4,
-      "currentF": 39
+      "highC": 6,
+      "lowC": 1,
+      "highF": 43,
+      "lowF": 34,
+      "displayC": "6° / 1°C",
+      "displayF": "43° / 34°F",
+      "currentC": 1,
+      "currentF": 34
     },
-    "rainChancePct": 16,
-    "asOf": "2027-01-01T04:49:01-07:00",
-    "asOfLabel": "Fri Jan 1, 2027 · 4:49 AM PT"
+    "rainChancePct": 6,
+    "asOf": "2027-01-02T04:48:34-07:00",
+    "asOfLabel": "Sat Jan 2, 2027 · 4:48 AM PT"
   },
   "workoutLog": [
     {

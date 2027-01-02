@@ -1,35 +1,35 @@
 {
   "location": "Langley, BC",
   "timezone": "America/Vancouver",
-  "date": "2027-01-01",
-  "dateLabel": "Fri Jan 1, 2027",
-  "conditions": "Friday: high ~8°C / low ~3°C, rain ~16%, wind ~15 km/h. Sat (~13%), Sun (~75%).",
+  "date": "2027-01-02",
+  "dateLabel": "Sat Jan 2, 2027",
+  "conditions": "Saturday: high ~6°C / low ~1°C, rain ~6%, wind ~13 km/h. Sun (~85%), Mon (~77%).",
   "conditionsShort": "Seasonal",
   "temp": {
-    "highC": 8,
-    "lowC": 3,
-    "highF": 46,
-    "lowF": 37,
-    "displayC": "8° / 3°C",
-    "displayF": "46° / 37°F",
-    "currentC": 4,
-    "currentF": 39
+    "highC": 6,
+    "lowC": 1,
+    "highF": 43,
+    "lowF": 34,
+    "displayC": "6° / 1°C",
+    "displayF": "43° / 34°F",
+    "currentC": 1,
+    "currentF": 34
   },
-  "rainChancePct": 16,
+  "rainChancePct": 6,
   "wind": {
     "summary": "light",
-    "maxKmh": 15,
-    "display": "Light, ~15 km/h"
+    "maxKmh": 13,
+    "display": "Light, ~13 km/h"
   },
   "sun": {
     "sunrise": "09:04",
-    "sunset": "17:23",
+    "sunset": "17:24",
     "sunriseLabel": "9:04 AM",
-    "sunsetLabel": "5:23 PM",
+    "sunsetLabel": "5:24 PM",
     "timezoneNote": "PT"
   },
-  "asOf": "2027-01-01T04:49:01-07:00",
-  "asOfLabel": "Fri Jan 1, 2027 · 4:49 AM PT",
+  "asOf": "2027-01-02T04:48:34-07:00",
+  "asOfLabel": "Sat Jan 2, 2027 · 4:48 AM PT",
   "source": "Open-Meteo (Langley BC)",
-  "lastUpdated": "2027-01-01T04:49:01-07:00"
+  "lastUpdated": "2027-01-02T04:48:34-07:00"
 }

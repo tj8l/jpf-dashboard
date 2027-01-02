@@ -1,18 +1,18 @@
 {
   "timezone": "America/Vancouver",
-  "fetchedAt": "2027-01-01T04:49:01-07:00",
+  "fetchedAt": "2027-01-02T04:48:34-07:00",
   "source": "Google Calendar (primary) + TeamSnap LANGLEY MHA U17 A1 + LANGLEY MHA U15 C4",
   "range": {
-    "start": "2027-01-01",
-    "end": "2027-01-07",
-    "label": "Jan 1–7 (next 7 days)"
+    "start": "2027-01-02",
+    "end": "2027-01-08",
+    "label": "Jan 2–8 (next 7 days)"
   },
   "notes": [
-    "Today Fri Jan 1: Stick & Puck · Aldergrove CC · ages 7+ 4:30 PM @ Aldergrove Community Centre.",
     "Mon Jan 4: U17 Practice · SPX 2 9:30 PM @ SPX 2 (Langley).",
     "Tue Jan 5: U15 C4 Practice · SPX 2 6:00 AM @ SPX 2 (Langley); Stick & Puck · LEC Arena 3 (Burgundy) · ages 6-18 4:00 PM @ LEC Arena 3 (Burgundy).",
     "Wed Jan 6: Stick & Puck · Aldergrove CC · ages 7+ 5:45 PM @ Aldergrove Community Centre; U17 Development · LEC 2 7:00 PM @ LEC 2 (Langley Events Centre).",
     "Thu Jan 7: Stick & Puck · LEC Arena 3 (Burgundy) · ages 13-18 4:00 PM @ LEC Arena 3 (Burgundy); U17 Game · vs Cloverdale 9:15 PM @ SPX 2 (Langley).",
+    "Fri Jan 8: Stick & Puck · Aldergrove CC · ages 7+ 4:30 PM @ Aldergrove Community Centre; U15 C4 Game · vs C1 7:00 PM @ LEC 2 (Langley Events Centre); U17 Dryland · Aim Athletic 8:30 PM @ Aim Athletic (Langley).",
     "TeamSnap LANGLEY MHA U17 A1 + U15 C4 is source of truth for both teams' ice; MMA, personal, and PCAHA meetings preserved."
   ],
   "events": [
